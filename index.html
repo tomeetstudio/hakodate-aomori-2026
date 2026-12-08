@@ -1233,9 +1233,9 @@ var LEDGER = {
   function signedYen(n) { return n > 0 ? "+" + yen(n) : yen(n); }
   function defaultDate() { var n = jstNow(); return phase(n) === "during" ? n.date : TRIP.days[0].date; }
   function newDraft(prev) {
-    return { editId: "", amt: "", cur: prev ? prev.cur : "JPY", cat: LG.cats[0][0], date: prev ? prev.date : defaultDate(), payer: prev ? prev.payer : 0, split: allIdx(), note: "" };
+    return { editId: "", amt: "", cur: prev ? prev.cur : "JPY", cat: LG.cats[0][0], date: defaultDate(), dateSet: false, payer: prev ? prev.payer : 0, split: allIdx(), note: "" };
   }
-  function draft() { if (!lg.draft) lg.draft = newDraft(null); return lg.draft; }
+  function draft() { if (!lg.draft) lg.draft = newDraft(null); var d = lg.draft; if (!d.editId && !d.dateSet) d.date = defaultDate(); return d; }
   function catIcon(c) { for (var i = 0; i < LG.cats.length; i++) { if (LG.cats[i][0] === c) return LG.cats[i][1]; } return "info"; }
   function origAmt(e) { return e.cur === "TWD" ? "NT$" + fmtDec(e.amt) : "¥" + fmtDec(e.amt); }
   function equivAmt(e) { return e.cur === "TWD" ? "≈ ¥" + fmt(LEDGER.toYen(e, rate())) : "≈ NT$" + fmt(Number(e.amt) * rate()); }
@@ -1775,7 +1775,7 @@ var LEDGER = {
   document.addEventListener("change", function (e) {
     var t = e.target;
     if (!t || !t.hasAttribute) return;
-    if (t.id === "lg-date") { draft().date = t.value; return; }
+    if (t.id === "lg-date") { var dd = draft(); dd.date = t.value; dd.dateSet = true; return; }
     if (t.hasAttribute("data-member") || t.id === "lg-rate") {
       if (t.id === "lg-rate") {
         var rv = Number(String(t.value).replace(/[,，\s]/g, ""));
