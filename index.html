@@ -1,0 +1,1738 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>函館青森雪旅</title>
+<meta name="claude:search" content="雪地主題的手機行程頁，給四位朋友 2026 年 12 月 13 日到 20 日的函館與青森冬季旅行使用。打開就顯示未來五天天氣、今天的時間軸與下一個行程，每個地點一鍵 Google Maps 導航。另有四人分帳的旅費記帳與結算、出發前確認與雪地裝備清單，以及航班、住宿、鐵路、租車、天候備案和緊急電話資訊。">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#d7e6f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1f35" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&amp;family=Noto+Serif+TC:wght@600;700&amp;display=swap">
+<style>
+:root {
+  --bg: #eef3f7;
+  --surface: #ffffff;
+  --surface-2: #e5edf4;
+  --ink: #0f2238;
+  --ink-2: #34475d;
+  --muted: #586a7e;
+  --line: #cbd8e4;
+  --glacier: #24638f;
+  --glacier-ink: #ffffff;
+  --glacier-soft: #d8e8f4;
+  --amber: #9a5200;
+  --amber-fill: #f2a23a;
+  --amber-on: #2b1700;
+  --amber-soft: #fff1dc;
+  --warn: #973820;
+  --warn-soft: #fbe9e2;
+  --flake: rgba(70, 112, 152, 0.55);
+  --sky-1: #d3e3f0;
+  --sky-2: #eef3f7;
+  --mtn-far: #c3d5e5;
+  --mtn-near: #9fbad2;
+  --mtn-cap: #ffffff;
+  --tab-bg: rgba(255, 255, 255, 0.94);
+  --shadow: 0 1px 2px rgba(15, 34, 56, 0.06), 0 6px 18px rgba(15, 34, 56, 0.07);
+  --focus: #e07b00;
+  --font-body: "Noto Sans TC", "PingFang TC", "Heiti TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+  --font-display: "Noto Serif TC", "Songti TC", "PMingLiU", "Noto Serif CJK TC", serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0a1320;
+    --surface: #111d2e;
+    --surface-2: #18273b;
+    --ink: #eef3f9;
+    --ink-2: #c3cfdc;
+    --muted: #95a7ba;
+    --line: #24364d;
+    --glacier: #8fc6ee;
+    --glacier-ink: #06121f;
+    --glacier-soft: #15304a;
+    --amber: #f6b562;
+    --amber-fill: #f2a23a;
+    --amber-on: #2b1700;
+    --amber-soft: #33240f;
+    --warn: #f59a7e;
+    --warn-soft: #361c15;
+    --flake: rgba(240, 246, 252, 0.78);
+    --sky-1: #0f1f35;
+    --sky-2: #0a1320;
+    --mtn-far: #172a44;
+    --mtn-near: #213a5c;
+    --mtn-cap: #d9e6f2;
+    --tab-bg: rgba(12, 21, 35, 0.95);
+    --shadow: 0 1px 0 rgba(255, 255, 255, 0.03);
+    --focus: #f6b562;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0a1320;
+  --surface: #111d2e;
+  --surface-2: #18273b;
+  --ink: #eef3f9;
+  --ink-2: #c3cfdc;
+  --muted: #95a7ba;
+  --line: #24364d;
+  --glacier: #8fc6ee;
+  --glacier-ink: #06121f;
+  --glacier-soft: #15304a;
+  --amber: #f6b562;
+  --amber-fill: #f2a23a;
+  --amber-on: #2b1700;
+  --amber-soft: #33240f;
+  --warn: #f59a7e;
+  --warn-soft: #361c15;
+  --flake: rgba(240, 246, 252, 0.78);
+  --sky-1: #0f1f35;
+  --sky-2: #0a1320;
+  --mtn-far: #172a44;
+  --mtn-near: #213a5c;
+  --mtn-cap: #d9e6f2;
+  --tab-bg: rgba(12, 21, 35, 0.95);
+  --shadow: 0 1px 0 rgba(255, 255, 255, 0.03);
+  --focus: #f6b562;
+  color-scheme: dark;
+}
+:root[data-theme="light"] { color-scheme: light; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+a { color: var(--glacier); }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 6px; }
+.ic { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ic-s { width: 18px; height: 18px; }
+.num, .t { font-variant-numeric: tabular-nums; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Header */
+.app-header {
+  position: relative;
+  flex: none;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--sky-1), var(--sky-2));
+  padding: calc(env(safe-area-inset-top, 0px) + 10px) calc(env(safe-area-inset-right, 0px) + 12px) 22px calc(env(safe-area-inset-left, 0px) + 16px);
+}
+#snow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.mtn { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 34px; pointer-events: none; }
+.mtn .far { fill: var(--mtn-far); }
+.mtn .near { fill: var(--mtn-near); }
+.mtn .cap { fill: var(--mtn-cap); }
+.mtn .ground { fill: var(--bg); }
+.hd-row { position: relative; display: flex; align-items: center; gap: 10px; }
+.hd-title { flex: 1; min-width: 0; }
+.hd-title h1 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 22px; line-height: 1.25; letter-spacing: 0.04em; }
+.hd-sub { margin: 2px 0 0; font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.hd-sub b { font-weight: 500; color: var(--ink); }
+.icon-btn {
+  width: 44px; height: 44px; flex: none;
+  display: grid; place-items: center;
+  border-radius: 12px; border: 1.5px solid var(--line);
+  background: var(--surface); color: var(--ink); cursor: pointer;
+}
+
+/* Main + tabs */
+main { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior-y: contain; }
+.view { max-width: 640px; margin: 0 auto; padding: 14px calc(env(safe-area-inset-right, 0px) + 16px) 32px calc(env(safe-area-inset-left, 0px) + 16px); }
+.view[hidden] { display: none; }
+.tabbar {
+  flex: none;
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  background: var(--tab-bg);
+  border-top: 1px solid var(--line);
+  padding: 0 env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+}
+.tab {
+  position: relative;
+  min-height: 58px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  color: var(--muted); text-decoration: none; font-size: 13px; font-weight: 500;
+}
+.tab .ic { width: 24px; height: 24px; }
+.tab[aria-current="page"] { color: var(--glacier); font-weight: 700; }
+.tab[aria-current="page"]::before { content: ""; position: absolute; top: 0; left: 28%; right: 28%; height: 3px; border-radius: 0 0 3px 3px; background: var(--amber-fill); }
+
+/* Section headings */
+.sec-h { display: flex; align-items: center; gap: 8px; margin: 26px 0 10px; font-family: var(--font-display); font-size: 19px; font-weight: 700; letter-spacing: 0.03em; }
+.sec-h::after { content: ""; flex: 1; height: 1px; background: var(--line); margin-left: 6px; }
+.sec-h .ic { color: var(--glacier); }
+.lede { color: var(--ink-2); margin: 0 0 8px; }
+.small { font-size: 14px; color: var(--muted); }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 44px; padding: 0 14px;
+  border-radius: 12px; border: 1.5px solid var(--line);
+  background: var(--surface); color: var(--ink);
+  font-size: 16px; font-weight: 700; text-decoration: none; cursor: pointer;
+}
+.btn-nav { background: var(--glacier); border-color: var(--glacier); color: var(--glacier-ink); }
+.btn-amber { background: var(--amber-fill); border-color: var(--amber-fill); color: var(--amber-on); }
+.btn-wide { width: 100%; min-height: 54px; font-size: 18px; border-radius: 14px; }
+.btn-ghost { background: transparent; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+
+/* Today */
+.count { display: flex; align-items: baseline; gap: 10px; margin: 6px 0 2px; }
+.count .num { font-family: var(--font-display); font-size: 64px; line-height: 1; font-weight: 700; color: var(--glacier); }
+.count span:last-child { font-size: 20px; font-weight: 700; }
+.nextcard {
+  background: var(--surface); border-radius: 18px; padding: 14px 16px 16px;
+  box-shadow: var(--shadow); border: 1px solid var(--line); border-top: 5px solid var(--amber-fill);
+}
+.nc-now { display: flex; gap: 8px; align-items: baseline; font-size: 15px; color: var(--ink-2); padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1px dashed var(--line); }
+.nc-now b { font-variant-numeric: tabular-nums; color: var(--glacier); }
+.nc-now > span:first-child, .nc-now > b { flex: none; white-space: nowrap; }
+.nc-label { display: flex; align-items: center; gap: 8px; }
+.nc-time { font-size: 38px; line-height: 1.1; font-weight: 700; font-variant-numeric: tabular-nums; margin: 6px 0 2px; }
+.nc-time small { font-size: 18px; font-weight: 500; color: var(--muted); margin-right: 4px; }
+.nc-title { font-size: 20px; font-weight: 700; margin: 0; line-height: 1.4; }
+.nc-sub { margin: 4px 0 0; color: var(--ink-2); }
+.nextcard .btn-wide { margin-top: 14px; }
+.facts { margin-top: 14px; border-top: 1px solid var(--line); }
+.fact { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.fact > .ic { color: var(--glacier); }
+.fact-txt { flex: 1; min-width: 0; line-height: 1.35; }
+.fact-txt small { display: block; font-size: 13px; color: var(--muted); }
+.fact-txt b { font-weight: 700; }
+.alerts { list-style: none; margin: 12px 0 0; padding: 0; border-left: 3px solid var(--warn); background: var(--warn-soft); border-radius: 0 12px 12px 0; }
+.alerts li { display: flex; gap: 10px; padding: 9px 12px; line-height: 1.5; }
+.alerts li + li { border-top: 1px solid var(--line); }
+.alerts .ic { color: var(--warn); margin-top: 2px; }
+.endnote { font-family: var(--font-display); font-size: 22px; margin: 8px 0 4px; }
+
+/* Day picker */
+.daybar {
+  position: sticky; top: 0; z-index: 5;
+  display: flex; gap: 6px; overflow-x: auto; overflow-y: hidden;
+  padding: 8px calc(env(safe-area-inset-right, 0px) + 12px) 8px calc(env(safe-area-inset-left, 0px) + 12px);
+  background: var(--bg); border-bottom: 1px solid var(--line);
+  scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+.daybar::-webkit-scrollbar { display: none; }
+.day-chip {
+  position: relative; flex: 1 0 auto; min-width: 52px; min-height: 56px; padding: 4px 6px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  border-radius: 14px; border: 1.5px solid var(--line); background: var(--surface);
+  color: var(--ink-2); line-height: 1.15; cursor: pointer;
+}
+.day-chip b { font-size: 18px; font-variant-numeric: tabular-nums; color: var(--ink); }
+.day-chip span { font-size: 12px; }
+.day-chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.day-chip[aria-pressed="true"] b { color: var(--bg); }
+.day-chip.is-today::after { content: ""; position: absolute; top: 5px; right: 6px; width: 7px; height: 7px; border-radius: 50%; background: var(--amber-fill); }
+.plan-pad { max-width: 640px; margin: 0 auto; padding: 14px calc(env(safe-area-inset-right, 0px) + 16px) 32px calc(env(safe-area-inset-left, 0px) + 16px); }
+#v-plan { padding: 0; max-width: none; }
+.dayhead { margin-bottom: 10px; }
+.dh-date { margin: 0; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; letter-spacing: 0.04em; }
+.dayhead h2 { margin: 0 0 4px; font-family: var(--font-display); font-size: 25px; line-height: 1.3; }
+.swipe-hint { font-size: 13px; color: var(--muted); text-align: right; margin: 4px 0 0; }
+
+/* Timeline */
+.tl { list-style: none; margin: 16px 0 0; padding: 0; }
+.tl-item { position: relative; display: grid; grid-template-columns: 56px 36px minmax(0, 1fr); column-gap: 10px; padding-bottom: 18px; }
+.tl-item::before { content: ""; position: absolute; left: 83px; top: 38px; bottom: 2px; width: 2px; background: var(--line); }
+.tl-item:last-child::before { display: none; }
+.tl-time { text-align: right; padding-top: 4px; line-height: 1.2; }
+.tl-time .t { display: block; font-size: 19px; font-weight: 700; }
+.tl-time small { display: block; font-size: 12px; color: var(--muted); }
+.tl-node { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); border: 2px solid var(--line); color: var(--glacier); }
+.tl-node .ic { width: 19px; height: 19px; }
+.tl-body { min-width: 0; padding-top: 3px; }
+.tl-body h3 { margin: 0; font-size: 17px; font-weight: 700; line-height: 1.45; overflow-wrap: anywhere; }
+.note { margin: 4px 0 0; color: var(--ink-2); font-size: 16px; line-height: 1.55; overflow-wrap: anywhere; }
+.note.w { color: var(--warn); }
+.note.w .ic { width: 16px; height: 16px; vertical-align: -2px; margin-right: 3px; }
+.badge { display: inline-block; font-size: 13px; font-weight: 700; padding: 1px 9px; border-radius: 999px; background: var(--amber-fill); color: var(--amber-on); margin-bottom: 4px; }
+.badge.now { background: var(--glacier); color: var(--glacier-ink); }
+.tl-item.is-next .tl-node { background: var(--amber-fill); border-color: var(--amber-fill); color: var(--amber-on); }
+.tl-item.is-next .tl-body { background: var(--amber-soft); border-radius: 12px; padding: 8px 10px 10px; margin-top: -3px; }
+.tl-item.is-now .tl-node { background: var(--glacier); border-color: var(--glacier); color: var(--glacier-ink); }
+.tl-item.is-past .tl-time .t, .tl-item.is-past h3 { color: var(--muted); font-weight: 500; }
+.tl-item.is-past .note { color: var(--muted); }
+.tl-item.is-past .tl-node { color: var(--muted); background: var(--surface-2); }
+.tl-item.is-past .btn-nav { background: var(--surface); color: var(--glacier); }
+
+/* Meal pick */
+.pick { margin-top: 8px; padding: 10px 12px; border-left: 3px solid var(--amber-fill); background: var(--surface); border-radius: 0 12px 12px 0; }
+.tl-item.is-next .pick { background: var(--surface); }
+.pick-name { font-weight: 700; font-size: 17px; line-height: 1.4; }
+.pick-type { display: block; font-size: 14px; color: var(--muted); }
+.score-link { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 12px; border-radius: 12px; border: 1.5px solid var(--line); text-decoration: none; color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; }
+.score-link.hi { border-color: var(--amber-fill); color: var(--amber); }
+.score-link .ic { width: 16px; height: 16px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.chips-label { width: 100%; font-size: 13px; color: var(--muted); margin-bottom: -2px; }
+.chip { min-height: 44px; padding: 0 14px; border-radius: 22px; border: 1.5px solid var(--line); background: var(--bg); color: var(--ink); font-size: 15px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.chip[aria-pressed="true"] { border-color: var(--amber-fill); background: var(--amber-soft); font-weight: 700; }
+.chip .ic { width: 16px; height: 16px; }
+
+.pick .hours { margin: 6px 0 0; font-size: 15px; color: var(--ink-2); }
+
+/* Weather */
+.wx { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; margin: 4px 0 0; padding: 0; list-style: none; }
+.wx-cell { min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 6px 2px 7px; border-radius: 12px; background: var(--surface); border: 1.5px solid var(--line); text-align: center; line-height: 1.25; }
+.wx-cell.sel { border: 2px solid var(--amber-fill); background: var(--amber-soft); }
+.wx-d { font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.wx-d small { font-weight: 500; color: var(--muted); font-size: 12px; margin-left: 1px; }
+.wx-ic { display: flex; justify-content: center; gap: 0; height: 24px; align-items: center; }
+.wx-ic .ic { width: 21px; height: 21px; }
+.wx-ic.two .ic { width: 18px; height: 18px; }
+.ic.sun { color: var(--amber); }
+.ic.cloud, .ic.partly { color: var(--ink-2); }
+.ic.snow, .ic.rain { color: var(--glacier); }
+.wx-t { font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.wx-t b { font-weight: 700; }
+.wx-t span { color: var(--muted); }
+.wx-p { font-size: 13px; color: var(--glacier); font-variant-numeric: tabular-nums; font-weight: 700; }
+.wx-pl { font-size: 11px; color: var(--muted); overflow-wrap: anywhere; }
+.wx-src { margin: 6px 0 0; font-size: 13px; color: var(--muted); line-height: 1.5; }
+.wx-src a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; font-weight: 700; }
+.fact .wx-ic { width: 44px; flex: none; }
+.wx-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; margin: 0 2px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--surface); color: var(--glacier); font-size: 14px; font-weight: 700; cursor: pointer; vertical-align: middle; }
+.wx-btn[disabled] { color: var(--muted); cursor: default; }
+
+/* Ledger */
+.lg-note { font-size: 14px; color: var(--ink-2); background: var(--glacier-soft); border-radius: 10px; padding: 8px 12px; margin: 0; }
+.kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.kpi { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; min-width: 0; }
+.kpi small { display: block; font-size: 13px; color: var(--muted); }
+.kpi b { display: block; font-size: 22px; line-height: 1.25; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.kpi span { font-size: 14px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.hbars { list-style: none; margin: 10px 0 0; padding: 0; }
+.hbars li { display: grid; grid-template-columns: 5.2em minmax(0, 1fr) auto; gap: 8px; align-items: center; min-height: 30px; font-size: 15px; }
+.hbars .track { height: 10px; border-radius: 5px; background: var(--surface-2); overflow: hidden; }
+.hbars .track i { display: block; height: 100%; background: var(--glacier); border-radius: 5px; }
+.hbars .v { font-variant-numeric: tabular-nums; font-size: 14px; color: var(--ink-2); text-align: right; }
+.sub-h { font-size: 15px; font-weight: 700; color: var(--glacier); margin: 16px 0 0; }
+.field { margin-top: 14px; }
+.field > label, .field > .lbl { display: block; font-size: 14px; font-weight: 700; color: var(--ink-2); margin-bottom: 6px; }
+.inp { width: 100%; min-height: 48px; padding: 0 12px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-size: 18px; }
+.inp.big { font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; }
+select.inp { font-size: 17px; }
+.inp:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
+.amt-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+.seg { display: flex; gap: 6px; }
+.seg .chip { padding: 0 12px; }
+.err { color: var(--warn); font-size: 15px; font-weight: 700; margin: 8px 0 0; }
+.ok-msg { color: var(--glacier); font-size: 15px; font-weight: 700; margin: 8px 0 0; }
+.form-acts { display: flex; gap: 8px; margin-top: 16px; }
+.form-acts .btn { flex: 1; min-height: 52px; }
+.stl { width: 100%; border-collapse: collapse; margin-top: 8px; font-variant-numeric: tabular-nums; font-size: 15px; }
+.stl th, .stl td { padding: 9px 4px; border-bottom: 1px solid var(--line); text-align: right; }
+.stl th:first-child, .stl td:first-child { text-align: left; overflow-wrap: anywhere; }
+.stl thead th { font-size: 13px; color: var(--muted); font-weight: 500; }
+.pos { color: var(--glacier); font-weight: 700; }
+.neg { color: var(--warn); font-weight: 700; }
+.xfers { list-style: none; margin: 10px 0 0; padding: 0; }
+.xfers li { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-left: 3px solid var(--amber-fill); background: var(--amber-soft); border-radius: 0 12px 12px 0; margin-bottom: 6px; line-height: 1.45; }
+.xfers b { font-variant-numeric: tabular-nums; }
+.copybox { width: 100%; min-height: 180px; margin-top: 8px; padding: 10px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); font: 14px/1.5 var(--font-body); }
+.exp-day { margin: 18px 0 0; font-size: 15px; font-weight: 700; color: var(--glacier); font-variant-numeric: tabular-nums; display: flex; justify-content: space-between; }
+.exp { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.exp .tl-node { width: 34px; height: 34px; }
+.exp-top { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.exp-amt { font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.exp-meta { font-size: 14px; color: var(--muted); line-height: 1.5; overflow-wrap: anywhere; }
+.exp-note { font-size: 16px; color: var(--ink-2); overflow-wrap: anywhere; }
+.btn-danger { background: var(--warn); border-color: var(--warn); color: var(--surface); }
+.btn-sm { min-height: 44px; padding: 0 12px; font-size: 15px; }
+details.settings { margin-top: 26px; border-top: 1px solid var(--line); }
+details.settings summary { min-height: 52px; display: flex; align-items: center; gap: 8px; font-family: var(--font-display); font-size: 18px; font-weight: 700; cursor: pointer; list-style: none; }
+details.settings summary::-webkit-details-marker { display: none; }
+details.settings summary::after { content: "＋"; margin-left: auto; color: var(--muted); }
+details.settings[open] summary::after { content: "－"; }
+.names { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.tag { font-size: 13px; line-height: 1.5; padding: 1px 8px; border-radius: 6px; border: 1px solid var(--line); color: var(--ink-2); }
+.tag.unv { color: var(--warn); border-color: var(--warn); }
+.tag.sel { color: var(--amber); border-color: var(--amber-fill); }
+
+/* Checklists */
+.prog { display: flex; align-items: center; gap: 10px; margin: 0 0 4px; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.bar { flex: 1; height: 6px; border-radius: 3px; background: var(--surface-2); overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--glacier); }
+.chk-list { list-style: none; margin: 0; padding: 0; }
+.chk { position: relative; display: flex; gap: 12px; align-items: flex-start; min-height: 54px; padding: 13px 2px; border-bottom: 1px solid var(--line); cursor: pointer; }
+.chk input { position: absolute; left: 0; top: 0; width: 1px; height: 1px; margin: 0; opacity: 0; }
+.box { flex: none; width: 26px; height: 26px; border-radius: 8px; border: 2px solid var(--muted); display: grid; place-items: center; color: transparent; background: var(--surface); }
+.box .ic { width: 17px; height: 17px; stroke-width: 2.6; }
+.chk input:checked + .box { background: var(--glacier); border-color: var(--glacier); color: var(--glacier-ink); }
+.chk input:focus-visible + .box { outline: 3px solid var(--focus); outline-offset: 2px; }
+.chk input:checked ~ .chk-txt { color: var(--muted); text-decoration: line-through; text-decoration-thickness: 1px; }
+.chk-txt { line-height: 1.5; padding-top: 1px; }
+.chk-txt a { position: relative; z-index: 1; }
+
+/* Info */
+.rows { margin: 0; padding: 0; list-style: none; }
+.row { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.row > .ic { color: var(--glacier); align-self: flex-start; margin-top: 2px; }
+.row-txt { flex: 1; min-width: 0; line-height: 1.5; }
+.row-txt small { display: block; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.legs { list-style: none; margin: 0; padding: 0 0 0 14px; border-left: 2px solid var(--line); }
+.legs li { position: relative; padding: 4px 0 10px 10px; }
+.legs li::before { content: ""; position: absolute; left: -21px; top: 12px; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 2px solid var(--glacier); }
+.legs .t { font-weight: 700; margin-right: 6px; }
+.leg-day { font-weight: 700; margin: 12px 0 6px; }
+.plain { margin: 0; padding-left: 20px; }
+.plain li { margin: 6px 0; }
+.sos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.sos a { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; min-height: 76px; padding: 10px 14px; border-radius: 14px; border: 2px solid var(--warn); color: var(--warn); text-decoration: none; background: var(--warn-soft); }
+.sos a b { font-size: 30px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.sos a span { font-size: 15px; color: var(--ink); }
+.theme-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.theme-row .chip[aria-pressed="true"] { border-color: var(--glacier); background: var(--glacier-soft); }
+.tel { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; }
+
+@media (min-width: 700px) {
+  .day-chip { min-width: 64px; }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-meal" viewBox="0 0 24 24"><path d="M3 12h18a9 9 0 0 1-18 0Z"/><path d="M8.5 21h7"/><path d="M13 3l-2.5 6.5M19 3.5l-5 6"/></symbol>
+  <symbol id="i-train" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 10.5h14"/><path d="M9 3.5v7M15 3.5v7"/><path d="M8 21l2-4M16 21l-2-4"/><path d="M8.5 14h.01M15.5 14h.01"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="M4 16.5V12l2.4-5h11.2L20 12v4.5"/><path d="M3 16.5h18"/><path d="M4 12h16"/><circle cx="7.5" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/></symbol>
+  <symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13" cy="4.5" r="1.8"/><path d="M10 21l2.5-6.5L10 12l1-5 3.5 3 3 1"/><path d="M11 7l-3.5 2L6.5 13"/><path d="M12.5 14.5L15 21"/></symbol>
+  <symbol id="i-sight" viewBox="0 0 24 24"><path d="M2.5 20l6.5-11 4 6.5 2.5-3.5 6 8Z"/><path d="M7.5 11.5l1.5 1.5 1.5-1.5"/><circle cx="17.5" cy="5.5" r="2"/></symbol>
+  <symbol id="i-hotel" viewBox="0 0 24 24"><path d="M3 5v14"/><path d="M3 14h18v5"/><path d="M21 14v-1.5A3.5 3.5 0 0 0 17.5 9H11v5"/><circle cx="7" cy="11" r="2"/></symbol>
+  <symbol id="i-ski" viewBox="0 0 24 24"><circle cx="16" cy="4" r="1.8"/><path d="M3 18l18 3"/><path d="M7 9l5-2 3 3-2.5 3.5 2.5 3"/><path d="M12 7l-2 6.5-3 2"/></symbol>
+  <symbol id="i-shop" viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2Z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/></symbol>
+  <symbol id="i-flight" viewBox="0 0 24 24"><path d="M10.5 3.8a1.5 1.5 0 0 1 3 0V9l7.5 4.5V16l-7.5-2.3V18l2 1.5V21L12 20l-3.5 1v-1.5l2-1.5v-4.3L3 16v-2.5L10.5 9Z"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3.5 8h3.5l2-3h6l2 3h3.5v11.5h-17Z"/><circle cx="12" cy="13.3" r="3.5"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3.5l9.5 16.5h-19Z"/><path d="M12 10v4.5"/><path d="M12 17.3v.2"/></symbol>
+  <symbol id="i-nav" viewBox="0 0 24 24"><path d="M3.5 11L20.5 3.5 13 20.5l-2-7.5Z"/></symbol>
+  <symbol id="i-sunset" viewBox="0 0 24 24"><path d="M3 18h18"/><path d="M7 15a5 5 0 0 1 10 0"/><path d="M12 4v4M4.5 9.5l2 1.5M19.5 9.5l-2 1.5"/><path d="M8.5 21.5h7"/></symbol>
+  <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2.5v19M3.8 7.2l16.4 9.6M3.8 16.8l16.4-9.6"/><path d="M9.5 4.2L12 6l2.5-1.8M9.5 19.8L12 18l2.5 1.8"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M8 12.3l2.8 2.8L16.5 9"/></symbol>
+  <symbol id="i-tick" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><path d="M12 7.5v.2"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5.5 3.5h3.5l2 5-2.5 1.5a11 11 0 0 0 5.5 5.5l1.5-2.5 5 2v3.5a2 2 0 0 1-2 2A16.5 16.5 0 0 1 3.5 5.5a2 2 0 0 1 2-2Z"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v6H4V6h6"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
+  <symbol id="i-sunny" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></symbol>
+  <symbol id="i-cloudy" viewBox="0 0 24 24"><path d="M7 18.5h10.2a4 4 0 0 0 .4-8A5.5 5.5 0 0 0 7 10a4.3 4.3 0 0 0 0 8.5Z"/></symbol>
+  <symbol id="i-partly" viewBox="0 0 24 24"><path d="M9.5 3.5v1.5M4.2 5.7l1 1M3 11h1.5M14.8 5.7l-1 1"/><path d="M6.6 11.3A3.5 3.5 0 0 1 12.8 9"/><path d="M8.5 20h9a3.5 3.5 0 0 0 .3-7A4.8 4.8 0 0 0 8.6 13a3.5 3.5 0 0 0-.1 7Z"/></symbol>
+  <symbol id="i-snowy" viewBox="0 0 24 24"><path d="M7 14h10a3.5 3.5 0 0 0 .4-7A5 5 0 0 0 7.3 7.3 3.4 3.4 0 0 0 7 14Z"/><path d="M8 17.5v.01M12 18.5v.01M16 17.5v.01M10 21v.01M14 21v.01" stroke-width="2.6"/></symbol>
+  <symbol id="i-rainy" viewBox="0 0 24 24"><path d="M7 14h10a3.5 3.5 0 0 0 .4-7A5 5 0 0 0 7.3 7.3 3.4 3.4 0 0 0 7 14Z"/><path d="M8.5 17l-1 3.5M12.5 17l-1 3.5M16.5 17l-1 3.5"/></symbol>
+  <symbol id="i-yen" viewBox="0 0 24 24"><path d="M6 3.5l6 8 6-8"/><path d="M12 11.5v9"/><path d="M7.5 12.5h9M7.5 16.5h9"/></symbol>
+  <symbol id="i-auto" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17Z"/></symbol>
+</svg>
+
+<header class="app-header">
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="hd-row">
+    <div class="hd-title">
+      <h1>函館・青森 雪旅</h1>
+      <p class="hd-sub">12.13 – 12.20 · 4 人 · 日本時間 <b id="clock">--:--</b></p>
+    </div>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="切換配色">
+      <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-auto"></use></svg>
+    </button>
+  </div>
+  <svg class="mtn" viewBox="0 0 400 34" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path class="far" d="M0 34V22l40-10 34 8 46-16 40 12 30-6 52 14 44-12 40 9 38-11 36 13v21Z"/>
+    <path class="near" d="M0 34V27l58-13 30 7 52-17 34 12 42-6 46 12 34-9 52 11 52-6v26Z"/>
+    <path class="cap" d="M140 4l-14 5 6 1 8-3 6 3 7-2ZM58 14l-10 2.5 5 .5 5-1.5 4 1Z M314 11l-8 2 4 .5 4-1 3 .5Z"/>
+    <path class="ground" d="M0 34v-3c70-4 150-4 200-2s130 2 200-1v6Z"/>
+  </svg>
+</header>
+
+<main id="main">
+  <section class="view" id="v-today" aria-label="今日"></section>
+  <section class="view" id="v-plan" aria-label="行程" hidden></section>
+  <section class="view" id="v-money" aria-label="記帳" hidden></section>
+  <section class="view" id="v-prep" aria-label="準備" hidden></section>
+  <section class="view" id="v-info" aria-label="資訊" hidden></section>
+</main>
+
+<nav class="tabbar" aria-label="主選單">
+  <a class="tab" href="#today" data-route="today"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-snow"></use></svg><span>今日</span></a>
+  <a class="tab" href="#plan" data-route="plan"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-list"></use></svg><span>行程</span></a>
+  <a class="tab" href="#money" data-route="money"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-yen"></use></svg><span>記帳</span></a>
+  <a class="tab" href="#prep" data-route="prep"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg><span>準備</span></a>
+  <a class="tab" href="#info" data-route="info"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-info"></use></svg><span>資訊</span></a>
+</nav>
+
+<script>
+/* =========================================================
+   TRIP DATA — edit here. Times are Japan time (Asia/Tokyo).
+   item: t (HH:MM or null), approx (顯示「約」), label (無時間時顯示), sort (僅排序用),
+         title, k (icon: flight hotel meal sight shop train car camera ski walk),
+         map (Google Maps 關鍵字), note, w (note 是提醒), r (餐廳 id，第一個為預設)
+   ========================================================= */
+var TRIP = {
+  start: "2026-12-13",
+  end: "2026-12-20",
+  travelers: 4,
+  sunset: "16:05",
+  hotels: {
+    omo5: { name: "OMO5 函館", map: "星野リゾート OMO5函館" },
+    roynet: { name: "大和 Roynet 飯店青森", map: "ダイワロイネットホテル青森" },
+    oirase: { name: "星野集團 奧入瀨溪流飯店", map: "星野リゾート 奥入瀬渓流ホテル" }
+  },
+  flights: [
+    { label: "去程", no: "JX860", route: "桃園 → 函館", airline: "星宇航空", when: "12/13 16:30 抵達", map: "函館空港" },
+    { label: "回程", no: "JX861", route: "函館 → 桃園", airline: "星宇航空", when: "12/20 18:00 起飛", map: "函館空港" }
+  ],
+  /* 天氣：固定資料，重新發布時更新。icons: sun cloud partly snow rain（兩個 = 前後轉變） */
+  weather: {
+    source: "日本氣象協會預報",
+    issued: "12/8 19:00",
+    caveat: "越後面的日子越不準。",
+    mountainNote: "奧入瀨與七飯在山上，比表上的市區預報更冷。",
+    /* 即時預報（Open-Meteo）。抓得到就蓋掉下面 days 的固定值；抓不到就用固定值。 */
+    live: {
+      url: "https://api.open-meteo.com/v1/forecast?latitude=41.7687,40.8244,40.55,41.98&longitude=140.7288,140.74,140.98,140.72&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,snowfall_sum&timezone=Asia%2FTokyo&forecast_days=16",
+      places: ["函館", "青森", "奧入瀨", "七飯"],
+      dayLoc: { "2026-12-13": 0, "2026-12-14": 0, "2026-12-15": 1, "2026-12-16": 2, "2026-12-17": 2, "2026-12-18": 3, "2026-12-19": 0, "2026-12-20": 0 },
+      maxAgeMin: 30,
+      timeoutMs: 8000
+    },
+    links: {
+      hakodate: { name: "函館", url: "https://tenki.jp/forecast/1/4/2300/1202/10days.html" },
+      aomori: { name: "青森", url: "https://tenki.jp/forecast/2/5/3110/2201/10days.html" },
+      towada: { name: "十和田", url: "https://tenki.jp/forecast/2/5/3130/2206/10days.html" }
+    },
+    days: {
+      "2026-12-13": { place: "函館", text: "晴後陰", hi: 3, lo: -1, pop: 30, icons: ["sun", "cloud"], link: "hakodate" },
+      "2026-12-14": { place: "函館", text: "陰後晴", hi: 2, lo: 0, pop: 40, icons: ["cloud", "sun"], link: "hakodate" },
+      "2026-12-15": { place: "青森", text: "陰", hi: 3, lo: -2, pop: 40, icons: ["cloud"], link: "aomori" },
+      "2026-12-16": { place: "十和田・奧入瀨", text: "晴時多雲", hi: 6, lo: -1, pop: 20, icons: ["partly"], link: "towada" },
+      "2026-12-17": { place: "十和田・奧入瀨", text: "陰後雪", hi: 7, lo: -2, pop: 70, icons: ["cloud", "snow"], link: "towada",
+        alert: "12/8 預報：下午轉雪，降水機率 70%：湖區提早離開，山區是市區預報，實際更冷" },
+      "2026-12-18": { place: "函館・七飯", text: "雨後晴", hi: 8, lo: 5, pop: 90, icons: ["rain", "sun"], link: "hakodate",
+        alert: "12/8 預報：預報下雨（90%，約 32mm）且偏暖 8°C：滑雪當天早上先看雪場公告，不行就改大沼公園加溫泉" },
+      "2026-12-19": { place: "函館", text: "晴後雪", hi: 6, lo: 1, pop: 60, icons: ["sun", "snow"], link: "hakodate",
+        alert: "12/8 預報：前一天下雨，五稜郭積雪可能不多；傍晚轉雪" },
+      "2026-12-20": { place: "函館", text: "陰後晴", hi: 3, lo: 0, pop: 40, icons: ["cloud", "sun"], link: "hakodate" }
+    }
+  },
+  ledger: {
+    members: ["我", "旅伴 A", "旅伴 B", "旅伴 C"],
+    rate: 0.21,
+    cats: [["餐飲", "meal"], ["交通", "train"], ["住宿", "hotel"], ["門票活動", "sight"], ["購物", "shop"], ["其他", "info"]]
+  },
+  days: [
+    { date: "2026-12-13", wd: "日", theme: "抵達函館", hotel: "omo5",
+      alerts: ["函館山「哪天晴就哪天上」（12/13 或 12/14）", "纜車冬季末班上山約 20:50（待確認）"],
+      items: [
+        { t: "16:30", title: "星宇 JX860 抵達函館機場", k: "flight", map: "函館空港", note: "已天黑" },
+        { t: "17:45", title: "入住 OMO5 函館", k: "hotel", map: "星野リゾート OMO5函館" },
+        { t: "18:15", title: "晚餐", k: "meal", r: ["nemuro", "jiyoken"] },
+        { t: "19:30", title: "晴天：函館山夜景；陰雪：紅磚倉庫聖誕樹", k: "sight", map: "函館山ロープウェイ 山麓駅", note: "纜車冬季末班上山約 20:50（待確認）。聖誕樹點燈到 22:00", w: true }
+      ] },
+    { date: "2026-12-14", wd: "一", theme: "函館市區", hotel: "omo5",
+      alerts: ["紅磚倉庫聖誕樹煙火視天候可能取消", "12/13 已上山且天氣普通，15:00 可改元町咖啡"],
+      items: [
+        { t: "07:30", title: "函館朝市早餐", k: "meal", map: "函館朝市" },
+        { t: "09:30", title: "金森紅磚倉庫逛街", k: "shop", map: "金森赤レンガ倉庫" },
+        { t: "11:30", title: "午餐", k: "meal", r: ["lucky"] },
+        { t: "13:00", title: "元町：八幡坂、舊函館區公會堂、教堂群", k: "sight", map: "八幡坂" },
+        { t: "15:00", title: "函館山看黃昏轉夜景", k: "sight", map: "函館山ロープウェイ 山麓駅", note: "日落約 16:05。12/13 已上山且天氣普通，可改元町咖啡" },
+        { t: "17:00", title: "下山，八幡坂點燈", k: "sight", map: "八幡坂" },
+        { t: "18:00", title: "紅磚倉庫聖誕樹煙火", k: "sight", map: "金森赤レンガ倉庫", note: "視天候可能取消", w: true },
+        { t: "18:30", title: "晚餐", k: "meal", r: ["ajisai", "yoyotei", "gotoken"] }
+      ] },
+    { date: "2026-12-15", wd: "二", theme: "函館 → 青森", hotel: "roynet",
+      alerts: ["函館站接駁列車時刻待確認", "魚菜中心週二公休"],
+      items: [
+        { t: "09:00", approx: true, title: "函館站搭接駁列車到新函館北斗", k: "train", map: "函館駅", note: "時刻待確認", w: true },
+        { t: "09:35", title: "新幹線隼 16 號，10:37 到新青森", k: "train" },
+        { t: "11:00", title: "到青森站，大和 Roynet 飯店寄行李", k: "hotel", map: "ダイワロイネットホテル青森" },
+        { t: "11:30", title: "午餐", k: "meal", r: ["onishi"], note: "魚菜中心週二公休", w: true },
+        { t: "13:00", title: "計程車到青森縣立美術館", k: "sight", map: "青森県立美術館", note: "9:30–17:00，車程約 20 分" },
+        { t: "16:00", title: "回飯店入住，逛 A-FACTORY、睡魔之家、海邊", k: "shop", map: "A-FACTORY 青森" },
+        { t: "18:30", title: "晚餐", k: "meal", r: ["joppari", "ichihachi"] }
+      ] },
+    { date: "2026-12-16", wd: "三", theme: "青森 → 奧入瀨", hotel: "oirase",
+      alerts: ["八甲田山路冬季封閉，走國道 4 號經七戶到十和田市", "16:10 天黑，山路白天開完", "冰瀑巴士需預約，時間問飯店"],
+      items: [
+        { t: "07:30", title: "早餐", k: "meal", r: ["gyosai"], note: "買餐券自己組海鮮丼，12 張 2,200 日圓" },
+        { t: "09:00", title: "取車", k: "car", note: "四驅、雪胎、全額保險" },
+        { t: "09:30", title: "出發，走國道 4 號經七戶到十和田市", k: "car", note: "八甲田山路冬季封閉", w: true },
+        { t: "11:15", title: "十和田市現代美術館", k: "sight", map: "十和田市現代美術館", note: "9:00–17:00，週一休" },
+        { t: "13:00", title: "午餐", k: "meal", r: ["tsukasa"] },
+        { t: "14:00", title: "出發往飯店，約 40 分", k: "car" },
+        { t: "15:00", title: "入住星野奧入瀨溪流飯店，泡湯、冬季活動", k: "hotel", map: "星野リゾート 奥入瀬渓流ホテル", note: "冰瀑巴士需預約，時間問飯店", w: true },
+        { t: null, label: "晚上", sort: "19:00", title: "晚餐：飯店內（已訂）", k: "meal" }
+      ] },
+    { date: "2026-12-17", wd: "四", theme: "十和田湖 → 回函館", hotel: "omo5",
+      alerts: ["沒有雪地開車經驗，天黑前離開山區", "十和田湖雪大就只到子之口看湖折返", "站內餐廳約 20:00 關，先吃再逛", "唐吉訶德 19:20 前離開去還車"],
+      items: [
+        { t: "07:15", title: "外拍", k: "camera", note: "日出約 06:50" },
+        { t: "08:30", title: "撤裝", k: "camera" },
+        { t: "09:00", title: "早餐（飯店）", k: "meal" },
+        { t: "12:00", title: "退房，沿奧入瀨溪流開往湖邊", k: "car", map: "奥入瀬渓流 阿修羅の流れ", note: "停阿修羅之流、雲井瀑布、銚子大瀑布。能 11:30 退房更從容" },
+        { t: "13:00", title: "十和田湖休屋：乙女像、十和田神社", k: "sight", map: "十和田湖 乙女の像", note: "雪大就只到子之口看湖折返", w: true },
+        { t: "14:00", title: "離開湖區", k: "car", note: "沒有雪地開車經驗，天黑前離開山區", w: true },
+        { t: "15:15", title: "十和田市休息、補午餐", k: "car" },
+        { t: "17:15", title: "回到青森市，加油", k: "car" },
+        { t: "17:30", title: "晚餐", k: "meal", r: ["uokkui", "nagao"], note: "站內餐廳約 20:00 關，先吃再逛", w: true },
+        { t: "18:20", title: "逛 MEGA 唐吉訶德 Gala Town 青森店", k: "shop", map: "MEGAドン・キホーテ ガーラタウン青森店", note: "8:00–24:00。19:20 前離開去還車", w: true },
+        { t: "19:30", title: "新青森站還車", k: "car", map: "新青森駅" },
+        { t: "20:42", title: "新幹線隼 35 號，21:44 到新函館北斗", k: "train" },
+        { t: "21:53", title: "接駁列車，22:12 到函館", k: "train" }
+      ] },
+    { date: "2026-12-18", wd: "五", theme: "七飯滑雪", hotel: "omo5",
+      alerts: ["七飯滑雪場預定 12/12 開幕，雪量不足會延後；沒開就改大沼公園加溫泉", "接駁車時刻需看雪場官網"],
+      items: [
+        { t: "08:00", approx: true, title: "函館站搭 JR 到大沼公園站，轉雪場免費接駁車", k: "train", map: "大沼公園駅", note: "接駁車時刻需看雪場官網", w: true },
+        { t: "09:30", title: "七飯滑雪場滑雪（到約 15:00）", k: "ski", map: "函館七飯スノーパーク", note: "預定 12/12 開幕，雪量不足會延後；沒開就改大沼公園加溫泉", w: true },
+        { t: "17:00", title: "回到函館", k: "train" },
+        { t: "18:00", title: "晚餐", k: "meal", r: ["ikasei", "daimon", "kantaro"] }
+      ] },
+    { date: "2026-12-19", wd: "六", theme: "海邊、五稜郭、壽喜燒", hotel: "omo5",
+      alerts: ["世壹屋五種海膽比較丼可能售完", "阿佐利本店需訂位 0138-23-0421"],
+      items: [
+        { t: "09:00", title: "早餐", k: "meal", r: ["seiichiya"], note: "9:00 開門。五種海膽比較丼可能售完" },
+        { t: "10:00", title: "大森濱海邊（啄木小公園）", k: "sight", map: "啄木小公園 函館" },
+        { t: "11:30", title: "五稜郭一帶午餐、逛街", k: "meal", r: ["rokkatei"], note: "丸井今井百貨也在這區" },
+        { t: "14:45", title: "五稜郭公園散步", k: "sight", map: "五稜郭公園" },
+        { t: "15:15", title: "五稜郭塔：白天雪景到點燈", k: "sight", map: "五稜郭タワー", note: "塔到 18:00，點燈到 19:00" },
+        { t: "16:45", title: "電車回灣區", k: "train" },
+        { t: "18:00", title: "紅磚倉庫特別版煙火", k: "sight", map: "金森赤レンガ倉庫", note: "12/19、12/20 限定" },
+        { t: "18:30", title: "晚餐", k: "meal", r: ["asari"], note: "需訂位 0138-23-0421", w: true }
+      ] },
+    { date: "2026-12-20", wd: "日", theme: "湯之川 → 回台", hotel: null,
+      alerts: ["熱帶植物園冬季到 16:30", "15:45 到函館機場，18:00 起飛"],
+      items: [
+        { t: "10:00", title: "退房，計程車到機場寄行李", k: "hotel", map: "函館空港" },
+        { t: "11:00", title: "湯倉神社", k: "sight", map: "湯倉神社" },
+        { t: "12:00", title: "湯之川午餐", k: "meal", map: "湯の川温泉 函館" },
+        { t: "13:30", title: "函館市熱帶植物園看猴子泡溫泉", k: "sight", map: "函館市熱帯植物園", note: "冬季到 16:30" },
+        { t: "15:00", title: "足湯或咖啡", k: "sight" },
+        { t: "15:45", title: "到函館機場", k: "flight", map: "函館空港" },
+        { t: "18:00", title: "星宇 JX861 起飛回桃園", k: "flight" }
+      ] }
+  ],
+  /* hours: Google 地圖 12/8 查詢；checked: false = 顯示「未查營業時間」；warn = 用餐提醒；score: null = 無數字分數 */
+  restaurants: {
+    nemuro:    { name: "根室花丸 Kiralis 函館店", when: "12/13 晚", type: "迴轉壽司", map: "回転寿司 根室花まる キラリス函館店", hours: "每日 11:00–22:00", checked: true, score: 3.46, url: "https://tabelog.com/hokkaido/A0105/A010501/1057213/" },
+    jiyoken:   { name: "滋養軒", when: "12/13 晚", type: "鹽拉麵", map: "滋養軒 函館", hours: "只開午餐，週五～週一 11:00–13:30，週二三四休", checked: true, warn: "只開午餐，12/13 晚餐吃不到", score: 3.66, url: "https://tabelog.com/hokkaido/A0105/A010501/1007287/" },
+    lucky:     { name: "幸運小丑漢堡 灣區本店", when: "12/14 午", type: "漢堡", map: "ラッキーピエロ ベイエリア本店", hours: "每日 10:00–21:00", checked: true, score: 3.49, url: "https://tabelog.com/hokkaido/A0105/A010501/1000019/" },
+    ajisai:    { name: "味彩 紅店", when: "12/14 晚", type: "鹽拉麵", map: "函館麺厨房あじさい 紅店", hours: "11:00–22:00，週四休", checked: true, score: 3.51, url: "https://tabelog.com/hokkaido/A0105/A010501/1001636/" },
+    yoyotei:   { name: "羊羊亭", when: "12/14 晚", type: "成吉思汗烤羊肉", map: "羊羊亭 函館ベイ美食倶楽部", hours: "每日 11:30–14:30、17:00–21:30", checked: true, score: 3.49, url: "https://tabelog.com/hokkaido/A0105/A010501/1002807/" },
+    gotoken:   { name: "五島軒本店", when: "12/14 晚", type: "洋食咖哩", map: "五島軒本店 レストラン雪河亭", hours: "11:30–15:00、17:00–20:30，週二休", checked: true, score: 3.49, url: "https://tabelog.com/hokkaido/A0105/A010501/1000208/" },
+    onishi:    { name: "味の札幌 大西", when: "12/15 午", type: "味噌咖哩牛奶拉麵", map: "味の札幌 大西 青森", hours: "10:00–15:00，週三、週日休", checked: true, score: 3.60, url: "https://tabelog.com/aomori/A0201/A020101/2000616/" },
+    joppari:   { name: "津輕じょっぱり漁屋酒場", when: "12/15 晚", type: "鄉土料理、津輕三味線演奏", map: "津軽じょっぱり漁屋酒場 青森本町店", hours: "每日 16:45–24:00", checked: true, score: 3.49, url: "https://tabelog.com/aomori/A0201/A020101/2000776/" },
+    ichihachi: { name: "一八寿し", when: "12/15 晚", type: "壽司", map: "一八寿し 青森", hours: "每日 11:30–14:30、17:00–21:00", checked: true, score: 3.56, url: "https://tabelog.com/aomori/A0201/A020101/2000497/" },
+    gyosai:    { name: "青森魚菜中心", when: "12/16 早", type: "自選海鮮丼", map: "青森魚菜センター のっけ丼", hours: "7:00–16:00，週二休", checked: true, score: 3.28, url: "https://tabelog.com/aomori/A0201/A020101/2005888/" },
+    tsukasa:   { name: "司 十和田五花燒肉大眾食堂", when: "12/16 午", type: "十和田五花燒肉", map: "司バラ焼き大衆食堂 十和田", hours: "11:00–14:00、17:30–22:00；週日只開午餐，週一休", checked: true, score: 3.49, url: "https://tabelog.com/aomori/A0203/A020304/2006114/" },
+    uokkui:    { name: "魚っ喰いの田", when: "12/17 晚", type: "海鮮丼、壽司", map: "魚っ喰いの田 新青森駅", hours: "每日 11:00–20:00", checked: true, score: 3.49, url: "https://tabelog.com/aomori/A0201/A020101/2006098/" },
+    nagao:     { name: "長尾中華そば", when: "12/17 晚", type: "煮干拉麵", map: "長尾中華そば 西バイパス本店", hours: "每日 7:00–20:45", checked: true, score: 3.42, url: "https://tabelog.com/aomori/A0201/A020101/2000345/" },
+    ikasei:    { name: "いか清 大門店", when: "12/18 晚", type: "活烏賊居酒屋", map: "いか清 大門店 函館", hours: "17:00–23:30（週日 16:00–22:30）", checked: true, score: 3.50, url: "https://tabelog.com/hokkaido/A0105/A010501/1052792/" },
+    daimon:    { name: "大門橫丁", when: "12/18 晚", type: "屋台村", map: "函館ひかりの屋台 大門横丁", hours: "Google 未標註，各店不同", checked: false, score: null, scoreText: "各店不同", url: "https://tabelog.com/hokkaido/S7/S142988/COND-0-0-0-0-0-0-0/" },
+    kantaro:   { name: "函太郎 宇賀浦本店", when: "12/18 晚", type: "迴轉壽司（看海）", map: "函太郎 宇賀浦本店", hours: "每日 11:00–21:00", checked: true, score: 3.34, url: "https://tabelog.com/hokkaido/A0105/A010501/1021151/" },
+    seiichiya: { name: "世壹屋 函館站前店", when: "12/19 早", type: "海膽丼", map: "うに専門店 世壱屋 函館駅前店", hours: "每日 9:00–16:00", checked: true, score: 3.61, url: "https://tabelog.com/hokkaido/A0105/A010501/1073958/" },
+    rokkatei:  { name: "六花亭 五稜郭店", when: "12/19 午", type: "咖啡甜點", map: "六花亭 五稜郭店", hours: "每日 9:30–17:30", checked: true, score: 3.39, url: "https://tabelog.com/hokkaido/A0105/A010501/1005929/" },
+    asari:     { name: "阿佐利本店", when: "12/19 晚", type: "壽喜燒", map: "阿佐利本店 函館", hours: "11:00–14:00、16:00–20:30，週三休", checked: true, score: 3.60, url: "https://tabelog.com/hokkaido/A0105/A010501/1003362/" }
+  },
+  tabelogNote: "Tabelog 3.5 以上就算當地好店；分數為 2026/12/7 查詢，會變動。",
+  checklists: [
+    { id: "a", title: "出發前要訂／要確認", items: [
+      ["a01", "阿佐利本店 12/19 晚餐訂位（0138-23-0421）"],
+      ["a02", "租車：四驅、雪胎、全額保險，12/16 09:00 青森取、12/17 19:30 新青森還"],
+      ["a03", "新幹線車票：12/15 隼 16 號、12/17 隼 35 號"],
+      ["a04", "奧入瀨飯店冰瀑活動預約"],
+      ["a05", "津輕じょっぱり漁屋酒場 12/15 訂位"],
+      ["a06", "いか清 大門店 12/18 訂位"],
+      ["a07", "確認七飯滑雪場是否如期 12/12 開幕、接駁車時刻"],
+      ["a08", "確認函館站 12/15 早上接駁列車時刻"],
+      ["a09", "世壹屋 12/19 營業確認（0138-86-7971）"],
+      ["a10", "出發前 2–3 天看天氣預報，決定函館山和五稜郭排哪天"]
+    ] },
+    { id: "b", title: "雪地裝備", items: [
+      ["b01", "防滑雪靴或鞋底防滑套"],
+      ["b02", "發熱衣、毛帽、手套、圍巾"],
+      ["b03", "暖暖包"],
+      ["b04", "防水外套與防水褲（滑雪日）"],
+      ["b05", "太陽眼鏡或雪鏡"],
+      ["b06", "保濕乳液、護唇膏"],
+      ["b07", "行動電源（低溫耗電快）"],
+      ["b08", "國際駕照或駕照日文譯本、護照"]
+    ] }
+  ],
+  trains: [
+    { day: "12/15（二）函館 → 青森", legs: [
+      ["約 09:00", "函館 → 新函館北斗（接駁列車，時刻待確認）"],
+      ["09:35", "新函館北斗 → 新青森，新幹線隼 16 號"],
+      ["10:37", "抵達新青森"]
+    ] },
+    { day: "12/17（四）青森 → 函館", legs: [
+      ["20:42", "新青森 → 新函館北斗，新幹線隼 35 號"],
+      ["21:44", "抵達新函館北斗"],
+      ["21:53", "新函館北斗 → 函館，接駁列車"],
+      ["22:12", "抵達函館"]
+    ] }
+  ],
+  driving: [
+    "租車：四驅、雪胎、全額保險。12/16 09:00 青森取車，12/17 19:30 新青森站還車。",
+    "八甲田山路（國道 103 酸湯～谷地）冬季封閉到 4/1，12/16、12/17 都走七戶、十和田市，單程約 2 小時。",
+    "16:10 天黑，山路白天開完。",
+    "12/17 還車前在青森市加油。"
+  ],
+  swaps: [
+    "函館山「哪天晴就哪天上」（12/13 或 12/14）。",
+    "五稜郭雪景挑下雪後隔天，12/14、12/19、12/20 上午都可放。",
+    "七飯雪場沒開就改大沼公園加溫泉。",
+    "十和田湖雪大就只到子之口。"
+  ],
+  emergency: [
+    { num: "110", label: "警察" },
+    { num: "119", label: "消防與救護" }
+  ]
+};
+
+/* =========================================================
+   LEDGER math (pure functions, no DOM). All sums in whole yen.
+   expense: { id, amt, cur: "JPY"|"TWD", cat, date, payer: index, split: [index...], note, ts }
+   ========================================================= */
+var LEDGER = {
+  toYen: function (e, rate) {
+    var a = Number(e.amt) || 0;
+    return Math.round(e.cur === "TWD" ? a / rate : a);
+  },
+  /* equal split; leftover yen goes to the lowest member index first (deterministic) */
+  shares: function (total, ids) {
+    var s = ids.slice().sort(function (a, b) { return a - b; });
+    var n = s.length, base = Math.floor(total / n), rem = total - base * n, out = {};
+    s.forEach(function (id, i) { out[id] = base + (i < rem ? 1 : 0); });
+    return out;
+  },
+  transfers: function (net) {
+    var cred = [], debt = [], out = [];
+    net.forEach(function (v, i) {
+      if (v > 0) cred.push({ i: i, v: v });
+      else if (v < 0) debt.push({ i: i, v: -v });
+    });
+    function byV(a, b) { return b.v - a.v || a.i - b.i; }
+    while (cred.length && debt.length) {
+      cred.sort(byV); debt.sort(byV);
+      var c = cred[0], d = debt[0], x = Math.min(c.v, d.v);
+      out.push({ from: d.i, to: c.i, amt: x });
+      c.v -= x; d.v -= x;
+      if (!c.v) cred.shift();
+      if (!d.v) debt.shift();
+    }
+    return out;
+  },
+  settle: function (expenses, rate, n) {
+    var paid = [], share = [], i, total = 0, byCat = {}, byDay = {};
+    for (i = 0; i < n; i++) { paid.push(0); share.push(0); }
+    expenses.forEach(function (e) {
+      var ids = (e.split || []).filter(function (x, k, arr) { return x >= 0 && x < n && arr.indexOf(x) === k; });
+      if (!ids.length || !(e.payer >= 0 && e.payer < n)) return;
+      var y = LEDGER.toYen(e, rate);
+      if (!(y > 0)) return;
+      total += y;
+      paid[e.payer] += y;
+      var sh = LEDGER.shares(y, ids);
+      Object.keys(sh).forEach(function (k) { share[+k] += sh[k]; });
+      byCat[e.cat] = (byCat[e.cat] || 0) + y;
+      byDay[e.date] = (byDay[e.date] || 0) + y;
+    });
+    var net = paid.map(function (p, j) { return p - share[j]; });
+    return { total: total, paid: paid, share: share, net: net, byCat: byCat, byDay: byDay, transfers: LEDGER.transfers(net) };
+  }
+};
+
+(function () {
+  "use strict";
+  var ROUTES = ["today", "plan", "money", "prep", "info"];
+  var root = document.documentElement;
+  var main = document.getElementById("main");
+  var planDay = null;
+  var lastSig = "";
+
+  /* ---------- helpers ---------- */
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function ic(name, cls) {
+    return "<svg class=\"ic" + (cls ? " " + cls : "") + "\" aria-hidden=\"true\" focusable=\"false\"><use href=\"#i-" + name + "\"></use></svg>";
+  }
+  function mapUrl(q) { return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q); }
+  function navBtn(q, label, cls) {
+    return "<a class=\"btn " + (cls || "btn-nav") + "\" href=\"" + esc(mapUrl(q)) + "\" target=\"_blank\" rel=\"noopener\">" + ic("nav") + "<span>" + esc(label || "導航") + "</span></a>";
+  }
+  function richText(s) {
+    return esc(s).replace(/0\d{1,4}-\d{1,4}-\d{4}/g, function (m) {
+      return "<a class=\"tel\" href=\"tel:+81" + m.replace(/-/g, "").slice(1) + "\">" + m + "</a>";
+    });
+  }
+  /* localStorage with an in-memory fallback, so choices still work for this visit if storage is blocked */
+  var mem = {};
+  var store = {
+    get: function (k, d) {
+      if (Object.prototype.hasOwnProperty.call(mem, k)) return mem[k];
+      try { var v = localStorage.getItem("hkd26_" + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; }
+    },
+    set: function (k, v) {
+      mem[k] = v;
+      try { localStorage.setItem("hkd26_" + k, JSON.stringify(v)); } catch (e) { /* private mode etc. */ }
+    }
+  };
+  var WD = ["日", "一", "二", "三", "四", "五", "六"];
+  function jstNow() {
+    var d = new Date(Date.now() + 9 * 3600000);
+    return {
+      date: d.getUTCFullYear() + "-" + pad(d.getUTCMonth() + 1) + "-" + pad(d.getUTCDate()),
+      min: d.getUTCHours() * 60 + d.getUTCMinutes(),
+      hm: pad(d.getUTCHours()) + ":" + pad(d.getUTCMinutes()),
+      wd: WD[d.getUTCDay()],
+      md: (d.getUTCMonth() + 1) + "/" + d.getUTCDate()
+    };
+  }
+  function toMin(hm) { var p = hm.split(":"); return parseInt(p[0], 10) * 60 + parseInt(p[1], 10); }
+  function itemMin(it) { return toMin(it.t || it.sort || "23:59"); }
+  function dayDiff(a, b) {
+    var pa = a.split("-"), pb = b.split("-");
+    return Math.round((Date.UTC(+pb[0], pb[1] - 1, +pb[2]) - Date.UTC(+pa[0], pa[1] - 1, +pa[2])) / 86400000);
+  }
+  function md(day) { var p = day.date.split("-"); return (+p[1]) + "/" + (+p[2]); }
+  function dayLabel(day) { return md(day) + "（" + day.wd + "）"; }
+  function dayIndex(date) {
+    for (var i = 0; i < TRIP.days.length; i++) { if (TRIP.days[i].date === date) return i; }
+    return -1;
+  }
+  function phase(n) {
+    if (n.date < TRIP.days[0].date) return "before";
+    if (n.date > TRIP.days[TRIP.days.length - 1].date) return "after";
+    return "during";
+  }
+  function todayIdx(n) {
+    var p = phase(n);
+    if (p === "before") return 0;
+    if (p === "after") return TRIP.days.length - 1;
+    var i = dayIndex(n.date);
+    return i < 0 ? 0 : i;
+  }
+  function states(day, nowMin) {
+    var cur = -1, items = day.items;
+    for (var i = 0; i < items.length; i++) { if (itemMin(items[i]) <= nowMin) cur = i; }
+    var next = cur + 1 < items.length ? cur + 1 : -1;
+    var st = [];
+    for (var j = 0; j < items.length; j++) {
+      if (next === -1) st.push("past");
+      else if (j < cur) st.push("past");
+      else if (j === cur) st.push("now");
+      else if (j === next) st.push("next");
+      else st.push("");
+    }
+    return { list: st, cur: next === -1 ? -1 : cur, next: next };
+  }
+  function timeText(it) { return it.t ? (it.approx ? "約 " : "") + it.t : (it.label || ""); }
+  function mealKey(day, i) { return "meal_" + day.date.slice(5).replace("-", "") + "_" + i; }
+  function chosenRest(day, i) {
+    var it = day.items[i];
+    if (!it.r || !it.r.length) return null;
+    var v = store.get(mealKey(day, i), it.r[0]);
+    return it.r.indexOf(v) >= 0 ? v : it.r[0];
+  }
+  function hotelOf(day) { return day.hotel ? TRIP.hotels[day.hotel] : null; }
+  function scoreHi(r) { return typeof r.score === "number" && r.score >= 3.5; }
+  function scoreText(r) { return typeof r.score === "number" ? r.score.toFixed(2) : (r.scoreText || "—"); }
+
+  /* ---------- shared blocks ---------- */
+  function mealBlock(day, i) {
+    var it = day.items[i];
+    var rid = chosenRest(day, i);
+    if (!rid) return "";
+    var r = TRIP.restaurants[rid];
+    var h = "<div class=\"pick\">";
+    h += "<div class=\"pick-name\">" + esc(r.name) + "<span class=\"pick-type\">" + esc(r.type) + "</span></div>";
+    if (r.hours) h += "<p class=\"hours\">" + richText(r.hours) + "</p>";
+    if (r.warn) h += "<p class=\"note w\">" + ic("warn") + esc(r.warn) + "</p>";
+    if (!r.checked) h += "<div class=\"tags\"><span class=\"tag unv\">未查營業時間</span></div>";
+    h += "<div class=\"acts\">" + navBtn(r.map) +
+      "<a class=\"score-link" + (scoreHi(r) ? " hi" : "") + "\" href=\"" + esc(r.url) + "\" target=\"_blank\" rel=\"noopener\">Tabelog " + esc(scoreText(r)) + ic("ext") + "</a></div>";
+    if (it.r.length > 1) {
+      h += "<div class=\"chips\" role=\"group\" aria-label=\"選擇餐廳\"><span class=\"chips-label\">換一家（只記在這支手機）</span>";
+      it.r.forEach(function (id) {
+        var sel = id === rid;
+        h += "<button type=\"button\" class=\"chip\" data-meal=\"" + esc(mealKey(day, i)) + "\" data-r=\"" + esc(id) + "\" aria-pressed=\"" + sel + "\">" +
+          (sel ? ic("tick") : "") + esc(TRIP.restaurants[id].name) + "</button>";
+      });
+      h += "</div>";
+      it.r.forEach(function (id) {
+        var a = TRIP.restaurants[id];
+        if (id !== rid && a.warn) h += "<p class=\"note w\">" + ic("warn") + esc(a.name + "：" + a.warn) + "</p>";
+      });
+    }
+    return h + "</div>";
+  }
+  function itemMap(day, i) {
+    var it = day.items[i];
+    var rid = chosenRest(day, i);
+    if (rid) return TRIP.restaurants[rid].map;
+    return it.map || "";
+  }
+  function timeline(dIdx, st) {
+    var day = TRIP.days[dIdx];
+    var h = "<ol class=\"tl\">";
+    day.items.forEach(function (it, i) {
+      var s = st ? st.list[i] : "";
+      h += "<li class=\"tl-item" + (s ? " is-" + s : "") + "\"" + (s === "next" ? " aria-current=\"step\"" : "") + ">";
+      h += "<div class=\"tl-time\">" + (it.approx ? "<small>約</small>" : "") + "<span class=\"t\">" + esc(it.t || it.label || "") + "</span></div>";
+      h += "<div class=\"tl-node\">" + ic(it.k || "sight") + "</div>";
+      h += "<div class=\"tl-body\">";
+      if (s === "next") h += "<span class=\"badge\">下一個</span><br>";
+      if (s === "now") h += "<span class=\"badge now\">進行中</span><br>";
+      h += "<h3>" + esc(it.title) + "</h3>";
+      if (it.note) h += "<p class=\"note" + (it.w ? " w" : "") + "\">" + (it.w ? ic("warn") : "") + richText(it.note) + "</p>";
+      if (it.r && it.r.length) h += mealBlock(day, i);
+      else if (it.map) h += "<div class=\"acts\">" + navBtn(it.map) + "</div>";
+      h += "</div></li>";
+    });
+    return h + "</ol>";
+  }
+  function dayFacts(day) {
+    var hotel = hotelOf(day);
+    var h = "<div class=\"facts\">";
+    h += "<div class=\"fact\">" + ic("hotel") + "<div class=\"fact-txt\"><small>今晚住</small><b>" +
+      esc(hotel ? hotel.name : "搭機回桃園") + "</b></div>" + (hotel ? navBtn(hotel.map) : "") + "</div>";
+    var w = wxOf(day);
+    if (w) {
+      h += "<div class=\"fact\">" + wxIcons(w) + "<div class=\"fact-txt\"><small>天氣 · " + esc(w.place) + "</small><b>" + esc(w.text) +
+        "</b> <span class=\"num\">" + w.hi + "° / " + w.lo + "° · 降水 " + popText(w) +
+        (w.snow >= 0.5 ? " · 降雪 " + (Math.round(w.snow * 10) / 10) + " cm" : "") + "</span></div></div>";
+    }
+    h += "<div class=\"fact\">" + ic("sunset") + "<div class=\"fact-txt\"><small>日落</small><b class=\"num\">約 " + esc(TRIP.sunset) + "</b></div></div>";
+    return h + "</div>";
+  }
+  function alertList(day) {
+    var list = [];
+    var w = wxOf(day);
+    if (w && w.alert) list.push(w.alert);
+    (day.alerts || []).forEach(function (a) { list.push(a); });
+    if (!list.length) return "";
+    var h = "<ul class=\"alerts\" aria-label=\"今日注意\">";
+    list.forEach(function (a) { h += "<li>" + ic("warn", "ic-s") + "<span>" + richText(a) + "</span></li>"; });
+    return h + "</ul>";
+  }
+
+  /* ---------- weather ---------- */
+  var WX_ICON = { sun: "sunny", cloud: "cloudy", partly: "partly", snow: "snowy", rain: "rainy" };
+  var LIVE = TRIP.weather.live;
+  var wxLoading = false, wxLastTry = 0;
+  function wmo(c) {
+    if (typeof c !== "number") return null;
+    if (c === 0) return ["晴", ["sun"]];
+    if (c === 1) return ["大致晴", ["sun"]];
+    if (c === 2) return ["晴時多雲", ["partly"]];
+    if (c === 3) return ["陰", ["cloud"]];
+    if (c === 45 || c === 48) return ["霧", ["cloud"]];
+    if (c >= 51 && c <= 57) return ["毛毛雨", ["rain"]];
+    if ((c >= 61 && c <= 67) || (c >= 80 && c <= 82)) return ["雨", ["rain"]];
+    if ((c >= 71 && c <= 77) || c === 85 || c === 86) return ["雪", ["snow"]];
+    if (c >= 95 && c <= 99) return ["雷雨", ["rain"]];
+    return null;
+  }
+  function num(v) { return typeof v === "number" && isFinite(v) ? v : null; }
+  /* Open-Meteo array (4 places) -> { date: {loc, c, hi, lo, p, s} } for trip days only */
+  function parseLive(json) {
+    if (!Array.isArray(json) || json.length < 4) return null;
+    var out = {}, n = 0;
+    Object.keys(LIVE.dayLoc).forEach(function (date) {
+      var loc = LIVE.dayLoc[date], dl = json[loc] && json[loc].daily;
+      if (!dl || !Array.isArray(dl.time)) return;
+      var k = dl.time.indexOf(date);
+      if (k < 0) return;
+      var pick = function (arr) { return Array.isArray(arr) ? num(arr[k]) : null; };
+      var rec = { loc: loc, c: pick(dl.weather_code), hi: pick(dl.temperature_2m_max), lo: pick(dl.temperature_2m_min), p: pick(dl.precipitation_probability_max), s: pick(dl.snowfall_sum) };
+      if (rec.c === null && rec.hi === null && rec.lo === null) return;
+      out[date] = rec; n++;
+    });
+    return n ? out : null;
+  }
+  function liveCache() {
+    var c = store.get("wx", null);
+    return c && typeof c.ts === "number" && c.days && typeof c.days === "object" ? c : null;
+  }
+  function wxOf(day) {
+    var base = (TRIP.weather && TRIP.weather.days[day.date]) || null;
+    var c = liveCache(), L = c && c.days[day.date];
+    if (!L) return base;
+    var w = {}, k;
+    if (base) { for (k in base) { if (Object.prototype.hasOwnProperty.call(base, k)) w[k] = base[k]; } }
+    var m = wmo(L.c);
+    if (m) { w.text = m[0]; w.icons = m[1]; }
+    if (L.hi !== null) w.hi = Math.round(L.hi);
+    if (L.lo !== null) w.lo = Math.round(L.lo);
+    if (L.p !== null) w.pop = Math.round(L.p);
+    w.snow = L.s;
+    w.place = LIVE.places[L.loc] || w.place;
+    w.live = true;
+    return (w.text && typeof w.hi === "number") ? w : base;
+  }
+  function popText(w) { return typeof w.pop === "number" ? w.pop + "%" : "—"; }
+  function localStamp(ts) {
+    var d = new Date(ts);
+    return (d.getMonth() + 1) + "/" + d.getDate() + " " + pad(d.getHours()) + ":" + pad(d.getMinutes());
+  }
+  function wxRepaint() {
+    var r = currentRoute();
+    if (r === "today" || r === "plan") rerender();
+  }
+  function fetchWx() {
+    if (wxLoading || typeof fetch !== "function") return;
+    wxLoading = true;
+    wxLastTry = Date.now();
+    wxRepaint();
+    var ctrl = null, timer = 0;
+    try { ctrl = typeof AbortController === "function" ? new AbortController() : null; } catch (e) { ctrl = null; }
+    if (ctrl) timer = setTimeout(function () { try { ctrl.abort(); } catch (e) { /* ignore */ } }, LIVE.timeoutMs);
+    var done = function () { if (timer) clearTimeout(timer); wxLoading = false; wxRepaint(); };
+    try {
+      fetch(LIVE.url, ctrl ? { signal: ctrl.signal, cache: "no-store" } : { cache: "no-store" })
+        .then(function (res) { if (!res.ok) throw new Error("http " + res.status); return res.json(); })
+        .then(function (json) {
+          var days = parseLive(json);
+          if (days) store.set("wx", { ts: Date.now(), days: days });
+        })
+        .catch(function () { /* offline or blocked: keep cached / baked data */ })
+        .then(done, done);
+    } catch (e) { done(); }
+  }
+  function wxMaybeRefresh() {
+    var c = liveCache(), age = Date.now() - Math.max(c ? c.ts : 0, wxLastTry);
+    if (age > LIVE.maxAgeMin * 60000) fetchWx();
+  }
+  function wxIcons(w) {
+    var list = w.icons && w.icons.length ? w.icons.slice(0, 2) : ["cloud"];
+    var h = "<span class=\"wx-ic" + (list.length > 1 ? " two" : "") + "\">";
+    list.forEach(function (k) { h += ic(WX_ICON[k] || "cloudy", k); });
+    return h + "</span>";
+  }
+  function wxStrip(start, sel) {
+    var h = "<ul class=\"wx\" aria-label=\"未來五天天氣\">", anyLive = false, anyBaked = false;
+    for (var i = start; i < Math.min(start + 5, TRIP.days.length); i++) {
+      var d = TRIP.days[i], w = wxOf(d);
+      if (!w) continue;
+      h += "<li class=\"wx-cell" + (i === sel ? " sel" : "") + "\" aria-label=\"" + esc(md(d) + " 週" + d.wd + " " + w.place + " " + w.text + "，高溫 " + w.hi + " 度，低溫 " + w.lo + " 度，降水機率 " + popText(w)) + "\">";
+      h += "<span class=\"wx-d\">" + esc(md(d)) + "<small>" + esc(d.wd) + "</small></span>";
+      h += wxIcons(w);
+      h += "<span class=\"wx-t\"><b>" + w.hi + "°</b><span>/" + w.lo + "°</span></span>";
+      h += "<span class=\"wx-p\">" + popText(w) + "</span>";
+      h += "<span class=\"wx-pl\">" + esc(w.place) + "</span></li>";
+      if (w.live) anyLive = true; else anyBaked = true;
+    }
+    h += "</ul>";
+    var sd = TRIP.days[sel >= 0 ? sel : start], sw = wxOf(sd), L = sw && TRIP.weather.links[sw.link];
+    var link = L ? " <a href=\"" + esc(L.url) + "\" target=\"_blank\" rel=\"noopener\">看最新預報（" + esc(L.name) + "）</a>" : "";
+    var c = liveCache();
+    if (anyLive && c) {
+      h += "<p class=\"wx-src\">即時預報（Open-Meteo），更新於 " + esc(localStamp(c.ts)) + "。" +
+        (anyBaked ? "還沒涵蓋的日子沿用" + esc(TRIP.weather.issued.split(" ")[0]) + " tenki.jp 預報。" : "") +
+        " <button type=\"button\" class=\"wx-btn\" data-wx=\"refresh\"" + (wxLoading ? " disabled aria-busy=\"true\"" : "") + ">" + (wxLoading ? "更新中…" : "重新整理") + "</button>" + link + "</p>";
+    } else {
+      h += "<p class=\"wx-src\">" + esc(TRIP.weather.source) + "，" + esc(TRIP.weather.issued) + " 發布。" + esc(TRIP.weather.caveat) + link + "</p>";
+    }
+    return h;
+  }
+  function secH(icon, text) { return "<h2 class=\"sec-h\">" + ic(icon) + "<span>" + esc(text) + "</span></h2>"; }
+
+  /* ---------- 今日 ---------- */
+  function renderToday() {
+    var n = jstNow();
+    var p = phase(n);
+    var el = document.getElementById("v-today");
+    var h = "";
+    if (p === "before") {
+      var d0 = TRIP.days[0];
+      var dd = dayDiff(n.date, d0.date);
+      h += wxStrip(0, 0);
+      h += "<p class=\"dh-date\" style=\"margin-top:10px\">出發倒數</p>";
+      h += "<div class=\"count\"><span class=\"num\">" + dd + "</span><span>天</span></div>";
+      h += "<p class=\"lede\">12/13（日）16:30 抵達函館。準備清單完成 <b class=\"num\">" + prepDone() + "</b> 項，<a href=\"#prep\">去看看</a>。</p>";
+      h += secH("snow", "第一天預覽：" + d0.theme);
+      h += dayFacts(d0) + alertList(d0) + timeline(0, null);
+    } else if (p === "after") {
+      var li = TRIP.days.length - 1;
+      var dl = TRIP.days[li];
+      h += wxStrip(li, li);
+      h += "<p class=\"endnote\">旅程結束，辛苦了。</p><p class=\"lede\">以下是最後一天的行程。</p>";
+      h += secH("snow", dayLabel(dl) + " " + dl.theme);
+      h += timeline(li, null);
+    } else {
+      var i = dayIndex(n.date);
+      var day = TRIP.days[i];
+      var st = states(day, n.min);
+      h += wxStrip(i, i);
+      h += "<p class=\"dh-date\" style=\"margin-top:10px\">Day " + (i + 1) + " · " + esc(dayLabel(day)) + "</p>";
+      h += "<h2 class=\"sec-h\" style=\"margin-top:2px\"><span>" + esc(day.theme) + "</span></h2>";
+      h += nextCard(i, st);
+      h += dayFacts(day) + alertList(day);
+      h += secH("list", "今天全部行程");
+      h += timeline(i, st);
+    }
+    el.innerHTML = h;
+  }
+  function nextCard(i, st) {
+    var day = TRIP.days[i];
+    var h = "<div class=\"nextcard\">";
+    if (st.cur >= 0) {
+      var c = day.items[st.cur];
+      h += "<div class=\"nc-now\"><span>進行中</span><b>" + esc(timeText(c)) + "</b><span>" + esc(c.title) + "</span></div>";
+    }
+    if (st.next >= 0) {
+      var it = day.items[st.next];
+      var rid = chosenRest(day, st.next);
+      var q = itemMap(day, st.next);
+      h += "<div class=\"nc-label\"><span class=\"badge\">下一個</span></div>";
+      h += "<div class=\"nc-time\">" + (it.approx ? "<small>約</small>" : "") + esc(it.t || it.label || "") + "</div>";
+      h += "<p class=\"nc-title\">" + esc(it.title) + "</p>";
+      if (rid) {
+        var r = TRIP.restaurants[rid];
+        h += "<p class=\"nc-sub\">" + esc(r.name) + " · " + esc(r.type) + " · Tabelog <a href=\"" + esc(r.url) + "\" target=\"_blank\" rel=\"noopener\">" + esc(scoreText(r)) + "</a></p>";
+      }
+      if (it.note) h += "<p class=\"nc-sub\">" + richText(it.note) + "</p>";
+      if (q) h += navBtn(q, "導航到這裡", "btn-amber btn-wide");
+    } else {
+      h += "<p class=\"nc-title\">今天的行程都走完了</p>";
+      var tm = TRIP.days[i + 1];
+      if (tm && tm.items.length) {
+        var f = tm.items[0];
+        h += "<p class=\"nc-sub\">明天 " + esc(dayLabel(tm)) + " 第一站：<b class=\"num\">" + esc(timeText(f)) + "</b> " + esc(f.title) + "</p>";
+      }
+      var hotel = hotelOf(day);
+      if (hotel) h += navBtn(hotel.map, "回飯店：" + hotel.name, "btn-amber btn-wide");
+    }
+    return h + "</div>";
+  }
+
+  /* ---------- 行程 ---------- */
+  function renderPlan() {
+    var n = jstNow();
+    var tIdx = phase(n) === "during" ? dayIndex(n.date) : -1;
+    if (planDay === null) planDay = todayIdx(n);
+    var day = TRIP.days[planDay];
+    var h = "<div class=\"daybar\" id=\"daybar\" role=\"group\" aria-label=\"選擇日期\">";
+    TRIP.days.forEach(function (d, i) {
+      var dn = +d.date.slice(8);
+      h += "<button type=\"button\" class=\"day-chip" + (i === tIdx ? " is-today" : "") + "\" data-day=\"" + i + "\" aria-pressed=\"" + (i === planDay) + "\"" +
+        (i === tIdx ? " aria-current=\"date\"" : "") + " aria-label=\"12 月 " + dn + " 日 週" + d.wd + (i === tIdx ? "（今天）" : "") + "\"><b>" + dn + "</b><span>週" + d.wd + "</span></button>";
+    });
+    h += "</div><div class=\"plan-pad\">";
+    h += "<div class=\"dayhead\"><p class=\"dh-date\">Day " + (planDay + 1) + " · " + esc(dayLabel(day)) + "</p><h2>" + esc(day.theme) + "</h2>" + wxStrip(planDay, planDay) + "</div>";
+    h += dayFacts(day) + alertList(day);
+    h += timeline(planDay, planDay === tIdx ? states(day, n.min) : null);
+    h += "<p class=\"swipe-hint\">左右滑動切換日期</p></div>";
+    var el = document.getElementById("v-plan");
+    el.innerHTML = h;
+    var bar = document.getElementById("daybar");
+    var sel = bar.querySelector("[aria-pressed=\"true\"]");
+    if (sel) bar.scrollLeft = Math.max(0, sel.offsetLeft - (bar.clientWidth - sel.offsetWidth) / 2);
+  }
+  function setPlanDay(i, focus) {
+    if (i < 0 || i >= TRIP.days.length || i === planDay) return;
+    planDay = i;
+    renderPlan();
+    main.scrollTop = 0;
+    if (focus) {
+      var b = document.querySelector("#daybar [data-day=\"" + i + "\"]");
+      if (b) b.focus();
+    }
+  }
+
+  /* ---------- 記帳 ---------- */
+  var LG = TRIP.ledger;
+  var lg = { draft: null, err: "", msg: "", pendingDel: "", pendingClear: false, copyMsg: "", copyText: "", rateErr: "", settingsOpen: false };
+  function members() {
+    var m = store.get("members", null), out = [];
+    for (var i = 0; i < LG.members.length; i++) {
+      var v = m && typeof m[i] === "string" && m[i].trim() ? m[i].trim() : LG.members[i];
+      out.push(v);
+    }
+    return out;
+  }
+  function rate() { var r = Number(store.get("rate", LG.rate)); return r > 0 ? r : LG.rate; }
+  function expenses() { var e = store.get("expenses", []); return Array.isArray(e) ? e : []; }
+  function allIdx() { return members().map(function (x, i) { return i; }); }
+  function fmt(n) { return String(Math.round(Math.abs(n))).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+  function fmtDec(n) {
+    var p = String(Math.round(Math.abs(n) * 100) / 100).split(".");
+    return p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",") + (p[1] ? "." + p[1] : "");
+  }
+  function yen(n) { return (n < 0 ? "−" : "") + "¥" + fmt(n); }
+  function twd(n) { return (n < 0 ? "−" : "") + "NT$" + fmt(Math.abs(n) * rate()); }
+  function signedYen(n) { return n > 0 ? "+" + yen(n) : yen(n); }
+  function defaultDate() { var n = jstNow(); return phase(n) === "during" ? n.date : TRIP.days[0].date; }
+  function newDraft(prev) {
+    return { editId: "", amt: "", cur: prev ? prev.cur : "JPY", cat: LG.cats[0][0], date: prev ? prev.date : defaultDate(), payer: prev ? prev.payer : 0, split: allIdx(), note: "" };
+  }
+  function draft() { if (!lg.draft) lg.draft = newDraft(null); return lg.draft; }
+  function catIcon(c) { for (var i = 0; i < LG.cats.length; i++) { if (LG.cats[i][0] === c) return LG.cats[i][1]; } return "info"; }
+  function origAmt(e) { return e.cur === "TWD" ? "NT$" + fmtDec(e.amt) : "¥" + fmtDec(e.amt); }
+  function equivAmt(e) { return e.cur === "TWD" ? "≈ ¥" + fmt(LEDGER.toYen(e, rate())) : "≈ NT$" + fmt(Number(e.amt) * rate()); }
+  function dayName(date) { var i = dayIndex(date); return i >= 0 ? dayLabel(TRIP.days[i]) : date; }
+  function lgChip(kind, v, label, on, extra) {
+    return "<button type=\"button\" class=\"chip\" data-lg=\"" + kind + "\" data-v=\"" + esc(v) + "\" aria-pressed=\"" + (on ? "true" : "false") + "\"" + (extra || "") + ">" + (on ? ic("tick") : "") + esc(label) + "</button>";
+  }
+  function summaryText() {
+    var M = members(), list = expenses(), s = LEDGER.settle(list, rate(), M.length), n = jstNow();
+    var t = "函館青森雪旅 記帳結算\n";
+    t += "（" + n.md + " " + n.hm + " 日本時間；匯率估計 1 日圓 ≈ " + rate() + " 台幣）\n";
+    t += "總支出 " + yen(s.total) + "（≈ " + twd(s.total) + "），共 " + list.length + " 筆\n";
+    t += "每人平均約 " + yen(Math.round(s.total / M.length)) + "\n\n";
+    t += "各人淨額（＋應收／−應付）\n";
+    M.forEach(function (name, i) { t += name + "：已付 " + yen(s.paid[i]) + "，應分 " + yen(s.share[i]) + "，淨額 " + signedYen(s.net[i]) + "\n"; });
+    t += "\n轉帳\n";
+    if (!s.transfers.length) t += "大家已經扯平\n";
+    s.transfers.forEach(function (x) { t += M[x.from] + " 給 " + M[x.to] + " " + yen(x.amt) + "（≈ " + twd(x.amt) + "）\n"; });
+    return t;
+  }
+  function renderMoney() {
+    var M = members(), N = M.length, R = rate(), list = expenses();
+    var s = LEDGER.settle(list, R, N);
+    var d = draft();
+    var h = "<p class=\"lg-note\">記錄只存在這支手機，請由一個人記帳；用「複製結算」貼到群組分享。</p>";
+
+    h += secH("yen", "總覽");
+    if (!list.length) {
+      h += "<p class=\"lede\">還沒有記錄。輸入金額、選誰付的和分給誰，按「新增」就好。日圓、台幣都能記，結算時用設定裡的匯率換成日圓計算。</p>";
+    } else {
+      h += "<div class=\"kpis\"><div class=\"kpi\"><small>總支出 · " + list.length + " 筆</small><b>" + yen(s.total) + "</b><span>≈ " + twd(s.total) + "</span></div>";
+      h += "<div class=\"kpi\"><small>每人平均</small><b>" + yen(Math.round(s.total / N)) + "</b><span>≈ " + twd(Math.round(s.total / N)) + "</span></div></div>";
+      h += "<p class=\"sub-h\">分類</p><ul class=\"hbars\">";
+      LG.cats.forEach(function (c) {
+        var v = s.byCat[c[0]] || 0;
+        if (!v) return;
+        h += "<li><span>" + esc(c[0]) + "</span><span class=\"track\"><i style=\"width:" + Math.max(2, Math.round(v / s.total * 100)) + "%\"></i></span><span class=\"v\">" + yen(v) + "</span></li>";
+      });
+      h += "</ul><p class=\"sub-h\">每天</p><ul class=\"hbars\">";
+      var maxDay = 0;
+      TRIP.days.forEach(function (day) { maxDay = Math.max(maxDay, s.byDay[day.date] || 0); });
+      TRIP.days.forEach(function (day) {
+        var v = s.byDay[day.date] || 0;
+        h += "<li><span class=\"num\">" + esc(dayLabel(day)) + "</span><span class=\"track\"><i style=\"width:" + (v ? Math.max(2, Math.round(v / maxDay * 100)) : 0) + "%\"></i></span><span class=\"v\">" + (v ? yen(v) : "—") + "</span></li>";
+      });
+      h += "</ul>";
+    }
+
+    h += secH(d.editId ? "list" : "yen", d.editId ? "修改這筆" : "新增一筆");
+    h += "<form id=\"lg-form\" novalidate autocomplete=\"off\">";
+    h += "<div class=\"field\"><label for=\"lg-amt\">金額</label><div class=\"amt-row\"><input class=\"inp big\" id=\"lg-amt\" type=\"text\" inputmode=\"decimal\" enterkeyhint=\"done\" placeholder=\"0\" value=\"" + esc(d.amt) + "\"" + (lg.err ? " aria-invalid=\"true\" aria-describedby=\"lg-err\"" : "") + ">";
+    h += "<div class=\"seg\" role=\"group\" aria-label=\"幣別\">" + lgChip("cur", "JPY", "日圓", d.cur === "JPY") + lgChip("cur", "TWD", "台幣", d.cur === "TWD") + "</div></div></div>";
+    h += "<div class=\"field\"><span class=\"lbl\" id=\"lg-cat-l\">類別</span><div class=\"chips\" role=\"group\" aria-labelledby=\"lg-cat-l\" style=\"margin-top:0\">";
+    LG.cats.forEach(function (c) { h += lgChip("cat", c[0], c[0], d.cat === c[0]); });
+    h += "</div></div>";
+    h += "<div class=\"field\"><label for=\"lg-date\">日期</label><select class=\"inp\" id=\"lg-date\">";
+    TRIP.days.forEach(function (day) { h += "<option value=\"" + day.date + "\"" + (day.date === d.date ? " selected" : "") + ">" + esc(dayLabel(day) + " " + day.theme) + "</option>"; });
+    h += "</select></div>";
+    h += "<div class=\"field\"><span class=\"lbl\" id=\"lg-payer-l\">誰付的</span><div class=\"chips\" role=\"group\" aria-labelledby=\"lg-payer-l\" style=\"margin-top:0\">";
+    M.forEach(function (name, i) { h += lgChip("payer", i, name, d.payer === i); });
+    h += "</div></div>";
+    h += "<div class=\"field\"><span class=\"lbl\" id=\"lg-split-l\">分給誰（平均分攤）</span><div class=\"chips\" role=\"group\" aria-labelledby=\"lg-split-l\" style=\"margin-top:0\">";
+    M.forEach(function (name, i) { h += lgChip("split", i, name, d.split.indexOf(i) >= 0); });
+    if (d.split.length < N) h += "<button type=\"button\" class=\"chip\" data-lg=\"split-all\" data-v=\"all\">全部</button>";
+    h += "</div></div>";
+    h += "<div class=\"field\"><label for=\"lg-note\">備註（可不填）</label><input class=\"inp\" id=\"lg-note\" type=\"text\" maxlength=\"60\" enterkeyhint=\"done\" value=\"" + esc(d.note) + "\"></div>";
+    if (lg.err) h += "<p class=\"err\" id=\"lg-err\" role=\"alert\">" + esc(lg.err) + "</p>";
+    if (lg.msg) h += "<p class=\"ok-msg\" role=\"status\">" + esc(lg.msg) + "</p>";
+    h += "<div class=\"form-acts\"><button type=\"submit\" class=\"btn btn-amber\">" + (d.editId ? "儲存修改" : "新增") + "</button>" +
+      (d.editId ? "<button type=\"button\" class=\"btn\" data-lg=\"cancel-edit\" data-v=\"x\">取消</button>" : "") + "</div>";
+    h += "</form>";
+
+    if (list.length) {
+      h += secH("check", "結算");
+      h += "<table class=\"stl\"><thead><tr><th scope=\"col\">成員</th><th scope=\"col\">已付</th><th scope=\"col\">應分</th><th scope=\"col\">淨額</th></tr></thead><tbody>";
+      M.forEach(function (name, i) {
+        var nv = s.net[i];
+        h += "<tr><th scope=\"row\">" + esc(name) + "</th><td>" + yen(s.paid[i]) + "</td><td>" + yen(s.share[i]) + "</td><td class=\"" + (nv > 0 ? "pos" : nv < 0 ? "neg" : "") + "\">" + signedYen(nv) + "</td></tr>";
+      });
+      h += "</tbody></table><p class=\"small\">淨額正數是應收，負數是應付。全部換算成日圓計算，零頭日圓由成員順序前面的人負擔。</p>";
+      if (s.transfers.length) {
+        h += "<ul class=\"xfers\">";
+        s.transfers.forEach(function (x) {
+          h += "<li>" + ic("yen") + "<span>" + esc(M[x.from]) + " 給 " + esc(M[x.to]) + " <b>" + yen(x.amt) + "</b>（≈ " + twd(x.amt) + "）</span></li>";
+        });
+        h += "</ul>";
+      } else {
+        h += "<p class=\"lede\">大家已經扯平，不用轉帳。</p>";
+      }
+      h += "<div class=\"acts\"><button type=\"button\" class=\"btn btn-nav btn-wide\" data-lg=\"copy\" data-v=\"x\">複製結算</button></div>";
+      if (lg.copyMsg) h += "<p class=\"ok-msg\" role=\"status\">" + esc(lg.copyMsg) + "</p>";
+      if (lg.copyText) h += "<label class=\"sr\" for=\"lg-copybox\">結算文字</label><textarea class=\"copybox\" id=\"lg-copybox\" readonly>" + esc(lg.copyText) + "</textarea>";
+
+      h += secH("list", "明細");
+      TRIP.days.slice().reverse().forEach(function (day) {
+        var rows = list.filter(function (e) { return e.date === day.date; });
+        if (!rows.length) return;
+        rows.sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
+        var sum = 0;
+        rows.forEach(function (e) { sum += LEDGER.toYen(e, R); });
+        h += "<p class=\"exp-day\"><span>" + esc(dayLabel(day)) + "</span><span>" + yen(sum) + "</span></p>";
+        rows.forEach(function (e) {
+          var who = (e.split || []).length >= N ? N + " 人平分" : "分給 " + (e.split || []).map(function (i) { return M[i] || "?"; }).join("、");
+          h += "<div class=\"exp\"><div class=\"tl-node\">" + ic(catIcon(e.cat)) + "</div><div>";
+          h += "<div class=\"exp-top\"><span>" + esc(e.cat) + "</span><span class=\"exp-amt\">" + esc(origAmt(e)) + "</span></div>";
+          h += "<div class=\"exp-meta\">" + esc(equivAmt(e)) + " · " + esc(M[e.payer] || "?") + " 付 · " + esc(who) + "</div>";
+          if (e.note) h += "<div class=\"exp-note\">" + esc(e.note) + "</div>";
+          if (lg.pendingDel === e.id) {
+            h += "<div class=\"acts\"><button type=\"button\" class=\"btn btn-sm btn-danger\" data-lg=\"del-yes\" data-v=\"" + esc(e.id) + "\">確定刪除</button><button type=\"button\" class=\"btn btn-sm\" data-lg=\"del-no\" data-v=\"" + esc(e.id) + "\">取消</button></div>";
+          } else {
+            h += "<div class=\"acts\"><button type=\"button\" class=\"btn btn-sm\" data-lg=\"edit\" data-v=\"" + esc(e.id) + "\">編輯</button><button type=\"button\" class=\"btn btn-sm btn-ghost\" data-lg=\"del\" data-v=\"" + esc(e.id) + "\">刪除</button></div>";
+          }
+          h += "</div></div>";
+        });
+      });
+    }
+
+    h += "<details class=\"settings\" id=\"lg-settings\"" + (lg.settingsOpen ? " open" : "") + "><summary>" + ic("info") + "成員與匯率設定</summary>";
+    h += "<div class=\"field\"><span class=\"lbl\">成員名字（改完離開欄位就會存）</span><div class=\"names\">";
+    M.forEach(function (name, i) {
+      h += "<label class=\"sr\" for=\"lg-m" + i + "\">成員 " + (i + 1) + "</label><input class=\"inp\" id=\"lg-m" + i + "\" data-member=\"" + i + "\" type=\"text\" maxlength=\"12\" value=\"" + esc(name) + "\">";
+    });
+    h += "</div></div>";
+    h += "<div class=\"field\"><label for=\"lg-rate\">1 日圓 = ? 台幣（估計值，請依實際換匯更新）</label><input class=\"inp\" id=\"lg-rate\" type=\"text\" inputmode=\"decimal\" value=\"" + esc(String(R)) + "\"" + (lg.rateErr ? " aria-invalid=\"true\"" : "") + ">";
+    if (lg.rateErr) h += "<p class=\"err\" role=\"alert\">" + esc(lg.rateErr) + "</p>";
+    h += "</div>";
+    if (list.length) {
+      h += "<div class=\"field\"><span class=\"lbl\">清空</span>";
+      if (lg.pendingClear) {
+        h += "<p class=\"err\">會刪掉這支手機上全部 " + list.length + " 筆記錄，無法復原。</p><div class=\"acts\"><button type=\"button\" class=\"btn btn-danger\" data-lg=\"clear-yes\" data-v=\"x\">確定清空</button><button type=\"button\" class=\"btn\" data-lg=\"clear-no\" data-v=\"x\">取消</button></div>";
+      } else {
+        h += "<button type=\"button\" class=\"btn\" data-lg=\"clear\" data-v=\"x\">清空全部記錄</button>";
+      }
+      h += "</div>";
+    }
+    h += "</details>";
+
+    var el = document.getElementById("v-money");
+    el.innerHTML = h;
+    var det = document.getElementById("lg-settings");
+    if (det) det.addEventListener("toggle", function () { lg.settingsOpen = det.open; });
+  }
+  function lgFocus(sel) { var x = document.querySelector(sel); if (x) x.focus(); }
+  function lgAction(act, v, btn) {
+    var d = draft(), list, i;
+    lg.msg = "";
+    if (act === "cur") d.cur = v;
+    else if (act === "cat") d.cat = v;
+    else if (act === "payer") d.payer = parseInt(v, 10);
+    else if (act === "split") {
+      i = parseInt(v, 10);
+      var k = d.split.indexOf(i);
+      if (k >= 0) d.split.splice(k, 1); else d.split.push(i);
+      d.split.sort(function (a, b) { return a - b; });
+    } else if (act === "split-all") d.split = allIdx();
+    else if (act === "cancel-edit") { lg.draft = newDraft(d); lg.err = ""; }
+    else if (act === "edit") {
+      var e = expenses().filter(function (x) { return x.id === v; })[0];
+      if (e) {
+        lg.draft = { editId: e.id, amt: String(e.amt), cur: e.cur, cat: e.cat, date: e.date, payer: e.payer, split: (e.split || []).slice(), note: e.note || "" };
+        lg.err = ""; lg.pendingDel = "";
+      }
+      rerender();
+      var f = document.getElementById("lg-form");
+      if (f) main.scrollTop += f.getBoundingClientRect().top - main.getBoundingClientRect().top - 12;
+      lgFocus("#lg-amt");
+      return;
+    } else if (act === "del") lg.pendingDel = v;
+    else if (act === "del-no") lg.pendingDel = "";
+    else if (act === "del-yes") {
+      list = expenses().filter(function (x) { return x.id !== v; });
+      store.set("expenses", list);
+      lg.pendingDel = "";
+      if (d.editId === v) lg.draft = newDraft(d);
+      lg.msg = "";
+    } else if (act === "clear") lg.pendingClear = true;
+    else if (act === "clear-no") lg.pendingClear = false;
+    else if (act === "clear-yes") {
+      store.set("expenses", []);
+      lg.pendingClear = false; lg.pendingDel = ""; lg.copyText = ""; lg.copyMsg = "";
+      lg.draft = newDraft(d);
+    } else if (act === "copy") {
+      var text = summaryText();
+      var fail = function () { lg.copyMsg = "沒辦法自動複製，請長按下面的文字全選後複製。"; lg.copyText = text; rerender(); lgFocus("#lg-copybox"); };
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            lg.copyMsg = "已複製，可以貼到群組了。"; lg.copyText = ""; rerender(); lgFocus("[data-lg=\"copy\"]");
+          }, fail);
+        } else fail();
+      } catch (err) { fail(); }
+      return;
+    }
+    rerender();
+    if (act === "del") lgFocus("[data-lg=\"del-yes\"]");
+    else if (act === "clear") lgFocus("[data-lg=\"clear-yes\"]");
+    else if (act === "del-yes" || act === "clear-yes" || act === "clear-no") lgFocus(act === "clear-no" ? "[data-lg=\"clear\"]" : "#lg-amt");
+    else if (act === "split-all") lgFocus("[data-lg=\"split\"][data-v=\"0\"]");
+    else if (act === "cancel-edit") lgFocus("#lg-amt");
+    else lgFocus("[data-lg=\"" + act + "\"][data-v=\"" + v + "\"]");
+  }
+  function lgSubmit() {
+    var d = draft();
+    var raw = String(d.amt || "").replace(/[,，\s]/g, "").replace(/[．。]/g, ".");
+    var num = Number(raw);
+    lg.err = ""; lg.msg = "";
+    if (!raw || !isFinite(num) || num <= 0) lg.err = "請輸入大於 0 的金額。";
+    else if (num >= 100000000) lg.err = "金額太大了，請再確認。";
+    else if (!d.split.length) lg.err = "「分給誰」至少要選一個人。";
+    var amt = d.cur === "JPY" ? Math.round(num) : Math.round(num * 100) / 100;
+    if (!lg.err && !(amt > 0)) lg.err = "金額太小了。";
+    if (lg.err) { rerender(); lgFocus("#lg-amt"); return; }
+    var list = expenses();
+    var prev = d.editId ? list.filter(function (x) { return x.id === d.editId; })[0] : null;
+    var rec = {
+      id: prev ? prev.id : "e" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+      amt: amt, cur: d.cur, cat: d.cat, date: d.date, payer: d.payer, split: d.split.slice(),
+      note: String(d.note || "").trim().slice(0, 60), ts: prev ? prev.ts : Date.now()
+    };
+    if (prev) list = list.map(function (x) { return x.id === prev.id ? rec : x; });
+    else list.push(rec);
+    store.set("expenses", list);
+    lg.msg = (prev ? "已儲存修改：" : "已新增：") + rec.cat + " " + origAmt(rec);
+    lg.draft = newDraft(d);
+    lg.copyText = ""; lg.copyMsg = "";
+    rerender();
+  }
+
+  /* ---------- 準備 ---------- */
+  function prepDone() {
+    var done = 0, total = 0;
+    TRIP.checklists.forEach(function (l) {
+      l.items.forEach(function (x) { total++; if (store.get("chk_" + x[0], false)) done++; });
+    });
+    return done + " / " + total;
+  }
+  function renderPrep() {
+    var h = "";
+    TRIP.checklists.forEach(function (l, li) {
+      var done = 0;
+      l.items.forEach(function (x) { if (store.get("chk_" + x[0], false)) done++; });
+      h += "<h2 class=\"sec-h\"" + (li === 0 ? " style=\"margin-top:4px\"" : "") + ">" + ic(l.id === "a" ? "check" : "snow") + "<span>" + esc(l.title) + "</span></h2>";
+      h += "<div class=\"prog\"><span>" + done + " / " + l.items.length + "</span><span class=\"bar\"><i style=\"width:" + Math.round(done / l.items.length * 100) + "%\"></i></span></div>";
+      h += "<ul class=\"chk-list\">";
+      l.items.forEach(function (x) {
+        var on = !!store.get("chk_" + x[0], false);
+        h += "<li><label class=\"chk\"><input type=\"checkbox\" data-chk=\"" + esc(x[0]) + "\"" + (on ? " checked" : "") + "><span class=\"box\">" + ic("tick") + "</span><span class=\"chk-txt\">" + richText(x[1]) + "</span></label></li>";
+      });
+      h += "</ul>";
+    });
+    h += "<p class=\"small\">勾選只記在這支手機上。</p>";
+    document.getElementById("v-prep").innerHTML = h;
+  }
+
+  /* ---------- 資訊 ---------- */
+  function renderInfo() {
+    var h = secH("phone", "緊急電話");
+    h += "<div class=\"sos\">";
+    TRIP.emergency.forEach(function (e) {
+      h += "<a href=\"tel:" + esc(e.num) + "\"><b>" + esc(e.num) + "</b><span>" + esc(e.label) + "</span></a>";
+    });
+    h += "</div><p class=\"small\">日本：警察 110、消防與救護 119。</p>";
+
+    h += secH("flight", "航班");
+    h += "<ul class=\"rows\">";
+    TRIP.flights.forEach(function (f) {
+      h += "<li class=\"row\">" + ic("flight") + "<div class=\"row-txt\"><b>" + esc(f.label) + "　" + esc(f.no) + "　" + esc(f.route) + "</b><small>" +
+        esc((f.airline ? f.airline + " " + f.no + " · " : "") + f.when) + "</small></div>" + navBtn(f.map) + "</li>";
+    });
+    h += "</ul>";
+
+    h += secH("hotel", "住宿");
+    var stays = [];
+    TRIP.days.forEach(function (d) {
+      if (!d.hotel) return;
+      var last = stays[stays.length - 1];
+      if (last && last.id === d.hotel) last.nights.push(md(d));
+      else stays.push({ id: d.hotel, nights: [md(d)] });
+    });
+    h += "<ul class=\"rows\">";
+    stays.forEach(function (s) {
+      var ho = TRIP.hotels[s.id];
+      h += "<li class=\"row\">" + ic("hotel") + "<div class=\"row-txt\"><b>" + esc(ho.name) + "</b><small>" + esc(s.nights.join("、")) + " 入住 · " + s.nights.length + " 晚</small></div>" + navBtn(ho.map) + "</li>";
+    });
+    h += "</ul>";
+
+    h += secH("train", "鐵路");
+    TRIP.trains.forEach(function (t) {
+      h += "<p class=\"leg-day\">" + esc(t.day) + "</p><ol class=\"legs\">";
+      t.legs.forEach(function (l) { h += "<li><span class=\"t\">" + esc(l[0]) + "</span>" + esc(l[1]) + "</li>"; });
+      h += "</ol>";
+    });
+
+    h += secH("car", "租車與開車");
+    h += "<ul class=\"plain\">";
+    TRIP.driving.forEach(function (s) { h += "<li>" + richText(s) + "</li>"; });
+    h += "</ul>";
+
+    h += secH("snow", "天候備案");
+    h += "<ul class=\"plain\">";
+    TRIP.swaps.forEach(function (s) { h += "<li>" + richText(s) + "</li>"; });
+    h += "<li>" + esc(TRIP.weather.mountainNote) + "</li>";
+    h += "</ul>";
+    h += "<p class=\"wx-src\">" + esc(TRIP.weather.source) + "，" + esc(TRIP.weather.issued) + " 發布。看最新預報：";
+    Object.keys(TRIP.weather.links).forEach(function (k, i) {
+      var L = TRIP.weather.links[k];
+      h += (i ? "、" : "") + "<a href=\"" + esc(L.url) + "\" target=\"_blank\" rel=\"noopener\">" + esc(L.name) + "</a>";
+    });
+    h += "</p>";
+
+    h += secH("meal", "餐廳評分");
+    h += "<p class=\"lede\">" + esc(TRIP.tabelogNote) + "</p><p class=\"lede\">營業時間取自 Google 地圖，12/8 查詢，出發前請再確認。</p><p class=\"small\">餐廳都在「行程」的各餐裡，有分數、營業時間、導航和 Tabelog 連結。</p>";
+
+    var th = store.get("theme", "auto");
+    h += secH("moon", "配色");
+    h += "<div class=\"theme-row\" role=\"group\" aria-label=\"配色\">";
+    [["auto", "跟隨系統"], ["light", "雪晝"], ["dark", "雪夜"]].forEach(function (o) {
+      h += "<button type=\"button\" class=\"chip\" data-theme-set=\"" + o[0] + "\" aria-pressed=\"" + (th === o[0]) + "\">" + esc(o[1]) + "</button>";
+    });
+    h += "</div>";
+    document.getElementById("v-info").innerHTML = h;
+  }
+
+  /* ---------- routing ---------- */
+  var RENDER = { today: renderToday, plan: renderPlan, money: renderMoney, prep: renderPrep, info: renderInfo };
+  function currentRoute() {
+    var r = (location.hash || "").replace(/^#/, "");
+    if (r === "food") r = "money";
+    return ROUTES.indexOf(r) >= 0 ? r : "today";
+  }
+  function route() {
+    var r = currentRoute();
+    ROUTES.forEach(function (name) {
+      var v = document.getElementById("v-" + name);
+      if (name === r) v.removeAttribute("hidden"); else v.setAttribute("hidden", "");
+    });
+    Array.prototype.forEach.call(document.querySelectorAll(".tab"), function (t) {
+      if (t.getAttribute("data-route") === r) t.setAttribute("aria-current", "page"); else t.removeAttribute("aria-current");
+    });
+    RENDER[r]();
+    lastSig = sig();
+    main.scrollTop = 0;
+  }
+  function rerender() {
+    var top = main.scrollTop;
+    RENDER[currentRoute()]();
+    main.scrollTop = top;
+  }
+  function sig() {
+    var n = jstNow();
+    var i = dayIndex(n.date);
+    var s = n.date + "|" + phase(n);
+    if (i >= 0) { var st = states(TRIP.days[i], n.min); s += "|" + st.cur + "|" + st.next; }
+    return s;
+  }
+  function tick() {
+    var n = jstNow();
+    var ck = document.getElementById("clock");
+    ck.textContent = n.hm;
+    ck.setAttribute("title", n.md + "（" + n.wd + "）");
+    var s = sig();
+    if (s !== lastSig) {
+      lastSig = s;
+      var r = currentRoute();
+      if (r === "today" || r === "plan") rerender();
+    }
+  }
+
+  /* ---------- theme ---------- */
+  function applyTheme(t) {
+    if (t === "light" || t === "dark") root.setAttribute("data-theme", t); else root.removeAttribute("data-theme");
+    var names = { auto: "跟隨系統", light: "雪晝", dark: "雪夜" };
+    var icons = { auto: "auto", light: "sun", dark: "moon" };
+    var btn = document.getElementById("themeBtn");
+    btn.setAttribute("aria-label", "配色：" + (names[t] || names.auto) + "，點一下切換");
+    btn.innerHTML = ic(icons[t] || "auto");
+    snow.refreshColor();
+  }
+  function setTheme(t) {
+    store.set("theme", t);
+    applyTheme(t);
+    if (currentRoute() === "info") rerender();
+  }
+
+  /* ---------- snow canvas (header only) ---------- */
+  var snow = (function () {
+    var cv = document.getElementById("snow");
+    var ctx = cv.getContext ? cv.getContext("2d") : null;
+    var flakes = [], W = 0, H = 0, raf = 0, color = "rgba(255,255,255,.7)", frame = 0;
+    var rm = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
+    function mk(init) {
+      return { x: Math.random() * W, y: init ? Math.random() * H : -4, r: 0.7 + Math.random() * 1.7, v: 0.18 + Math.random() * 0.45, a: Math.random() * 6.28, o: 0.35 + Math.random() * 0.65 };
+    }
+    function size() {
+      if (!ctx) return;
+      var r = cv.getBoundingClientRect();
+      var dpr = Math.min(2, window.devicePixelRatio || 1);
+      W = r.width; H = r.height;
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var want = Math.max(16, Math.round(W / 10));
+      flakes = [];
+      for (var i = 0; i < want; i++) flakes.push(mk(true));
+      draw(false);
+    }
+    function draw(move) {
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = color;
+      for (var i = 0; i < flakes.length; i++) {
+        var f = flakes[i];
+        if (move) {
+          f.y += f.v; f.a += 0.012; f.x += Math.sin(f.a) * 0.25;
+          if (f.y > H + 3) { flakes[i] = f = mk(false); }
+          if (f.x < -3) f.x = W + 2; else if (f.x > W + 3) f.x = -2;
+        }
+        ctx.globalAlpha = f.o;
+        ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.2832); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+    function loop() {
+      frame++;
+      if (frame % 2 === 0) draw(true);
+      raf = requestAnimationFrame(loop);
+    }
+    function update() {
+      if (!ctx) return;
+      var run = !rm.matches && !document.hidden;
+      if (run && !raf) raf = requestAnimationFrame(loop);
+      if (!run && raf) { cancelAnimationFrame(raf); raf = 0; }
+    }
+    function refreshColor() {
+      var c = getComputedStyle(root).getPropertyValue("--flake");
+      if (c && c.trim()) color = c.trim();
+      if (ctx && W) draw(false);
+    }
+    function init() {
+      if (!ctx) return;
+      refreshColor();
+      size();
+      window.addEventListener("resize", size);
+      document.addEventListener("visibilitychange", update);
+      if (rm.addEventListener) rm.addEventListener("change", update);
+      update();
+    }
+    return { init: init, refreshColor: refreshColor };
+  })();
+
+  /* ---------- events ---------- */
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest ? e.target.closest("[data-day],[data-meal],[data-theme-set],[data-lg],[data-wx],#themeBtn") : null;
+    if (!t) return;
+    if (t.hasAttribute("data-wx")) { if (!wxLoading) { fetchWx(); lgFocus("[data-wx]"); } return; }
+    if (t.hasAttribute("data-lg")) { e.preventDefault(); lgAction(t.getAttribute("data-lg"), t.getAttribute("data-v"), t); return; }
+    if (t.hasAttribute("data-day")) { setPlanDay(parseInt(t.getAttribute("data-day"), 10), true); return; }
+    if (t.hasAttribute("data-meal")) {
+      store.set(t.getAttribute("data-meal"), t.getAttribute("data-r"));
+      var key = t.getAttribute("data-meal"), rid = t.getAttribute("data-r");
+      rerender();
+      var again = document.querySelector("[data-meal=\"" + key + "\"][data-r=\"" + rid + "\"]");
+      if (again) again.focus();
+      return;
+    }
+    if (t.hasAttribute("data-theme-set")) { setTheme(t.getAttribute("data-theme-set")); return; }
+    if (t.id === "themeBtn") {
+      var order = ["auto", "light", "dark"];
+      var cur = store.get("theme", "auto");
+      setTheme(order[(order.indexOf(cur) + 1) % order.length]);
+    }
+  });
+  document.addEventListener("submit", function (e) {
+    if (e.target && e.target.id === "lg-form") { e.preventDefault(); lgSubmit(); }
+  });
+  document.addEventListener("input", function (e) {
+    var t = e.target;
+    if (!t) return;
+    if (t.id === "lg-amt") draft().amt = t.value;
+    else if (t.id === "lg-note") draft().note = t.value;
+  });
+  document.addEventListener("change", function (e) {
+    var t = e.target;
+    if (!t || !t.hasAttribute) return;
+    if (t.id === "lg-date") { draft().date = t.value; return; }
+    if (t.hasAttribute("data-member") || t.id === "lg-rate") {
+      if (t.id === "lg-rate") {
+        var rv = Number(String(t.value).replace(/[,，\s]/g, ""));
+        if (rv > 0 && rv < 10) { store.set("rate", rv); lg.rateErr = ""; }
+        else lg.rateErr = "請輸入 0 到 10 之間的數字，例如 0.21。";
+      } else {
+        var names = [];
+        Array.prototype.forEach.call(document.querySelectorAll("[data-member]"), function (x) { names.push(String(x.value).trim().slice(0, 12)); });
+        store.set("members", names);
+      }
+      /* re-render a moment later so a tap that caused this blur still lands on its button */
+      setTimeout(function () {
+        if (currentRoute() !== "money") return;
+        var ae = document.activeElement, aid = ae && ae.id;
+        rerender();
+        if (aid) lgFocus("#" + aid);
+      }, 300);
+      return;
+    }
+    if (!t.hasAttribute("data-chk")) return;
+    store.set("chk_" + t.getAttribute("data-chk"), !!t.checked);
+    var id = t.getAttribute("data-chk");
+    rerender();
+    var again = document.querySelector("[data-chk=\"" + id + "\"]");
+    if (again) again.focus();
+  });
+  /* swipe between days on 行程 */
+  (function () {
+    var sx = 0, sy = 0, ok = false;
+    var v = document.getElementById("v-plan");
+    v.addEventListener("touchstart", function (e) {
+      if (e.touches.length !== 1 || (e.target.closest && e.target.closest(".daybar,.chips"))) { ok = false; return; }
+      ok = true; sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+    }, { passive: true });
+    v.addEventListener("touchend", function (e) {
+      if (!ok) return;
+      ok = false;
+      var t = e.changedTouches[0];
+      var dx = t.clientX - sx, dy = t.clientY - sy;
+      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.6) setPlanDay(planDay + (dx < 0 ? 1 : -1), false);
+    }, { passive: true });
+  })();
+  window.addEventListener("hashchange", route);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) { tick(); wxMaybeRefresh(); } });
+
+  /* ---------- start ---------- */
+  applyTheme(store.get("theme", "auto"));
+  if (window.matchMedia) {
+    var mq = window.matchMedia("(prefers-color-scheme: dark)");
+    var onScheme = function () { snow.refreshColor(); };
+    if (mq.addEventListener) mq.addEventListener("change", onScheme); else if (mq.addListener) mq.addListener(onScheme);
+  }
+  route();
+  tick();
+  snow.init();
+  setInterval(tick, 30000);
+  /* page already painted from cache / baked data; now try live weather */
+  try { fetchWx(); } catch (e) { /* ignore */ }
+})();
+</script>
+</body>
+</html>
