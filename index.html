@@ -359,6 +359,9 @@ select.inp { font-size: 17px; }
 .exp-note { font-size: 16px; color: var(--ink-2); overflow-wrap: anywhere; }
 .btn-danger { background: var(--warn); border-color: var(--warn); color: var(--surface); }
 .btn-sm { min-height: 44px; padding: 0 12px; font-size: 15px; }
+.btn[disabled] { background: var(--surface-2); border-color: var(--line); color: var(--muted); cursor: default; }
+.sheet { margin-top: 4px; }
+.sheet .acts .btn { flex: 1 1 auto; }
 details.settings { margin-top: 26px; border-top: 1px solid var(--line); }
 details.settings summary { min-height: 52px; display: flex; align-items: center; gap: 8px; font-family: var(--font-display); font-size: 18px; font-weight: 700; cursor: pointer; list-style: none; }
 details.settings summary::-webkit-details-marker { display: none; }
@@ -544,7 +547,7 @@ var TRIP = {
       items: [
         { t: "16:30", title: "星宇 JX860 抵達函館機場", k: "flight", map: "函館空港", note: "已天黑" },
         { t: "17:45", title: "入住 OMO5 函館", k: "hotel", map: "星野リゾート OMO5函館" },
-        { t: "18:15", title: "晚餐", k: "meal", r: ["nemuro", "jiyoken"] },
+        { t: "18:15", title: "晚餐", k: "meal", r: ["nemuro"] },
         { t: "19:30", title: "晴天：函館山夜景；陰雪：紅磚倉庫聖誕樹", k: "sight", map: "函館山ロープウェイ 山麓駅", note: "纜車冬季末班上山約 20:50（待確認）。聖誕樹點燈到 22:00", w: true }
       ] },
     { date: "2026-12-14", wd: "一", theme: "函館市區", hotel: "omo5",
@@ -622,11 +625,11 @@ var TRIP = {
     { date: "2026-12-20", wd: "日", theme: "湯之川 → 回台", hotel: null,
       alerts: ["熱帶植物園冬季到 16:30", "15:45 到函館機場，18:00 起飛"],
       items: [
-        { t: "10:00", title: "退房，計程車到機場寄行李", k: "hotel", map: "函館空港" },
-        { t: "11:00", title: "湯倉神社", k: "sight", map: "湯倉神社" },
-        { t: "12:00", title: "湯之川午餐", k: "meal", map: "湯の川温泉 函館" },
-        { t: "13:30", title: "函館市熱帶植物園看猴子泡溫泉", k: "sight", map: "函館市熱帯植物園", note: "冬季到 16:30" },
-        { t: "15:00", title: "足湯或咖啡", k: "sight" },
+        { t: "10:00", title: "退房，行李寄放飯店，走去滋養軒排隊", k: "hotel", note: "11:00 開門，常排 40–60 分鐘，10:30 前到" },
+        { t: "11:00", title: "午餐", k: "meal", r: ["jiyoken"], note: "只開到 13:30，賣完會提早收" },
+        { t: "12:15", title: "回飯店取行李，計程車到機場寄行李", k: "hotel", map: "函館空港", note: "車程約 20 分" },
+        { t: "13:00", title: "湯倉神社", k: "sight", map: "湯倉神社" },
+        { t: "13:45", title: "函館市熱帶植物園看猴子泡溫泉，有空再泡足湯", k: "sight", map: "函館市熱帯植物園", note: "冬季到 16:30" },
         { t: "15:45", title: "到函館機場", k: "flight", map: "函館空港" },
         { t: "18:00", title: "星宇 JX861 起飛回桃園", k: "flight" }
       ] }
@@ -634,7 +637,7 @@ var TRIP = {
   /* hours: Google 地圖 12/8 查詢；checked: false = 顯示「未查營業時間」；warn = 用餐提醒；score: null = 無數字分數 */
   restaurants: {
     nemuro:    { name: "根室花丸 Kiralis 函館店", when: "12/13 晚", type: "迴轉壽司", map: "回転寿司 根室花まる キラリス函館店", hours: "每日 11:00–22:00", checked: true, score: 3.46, url: "https://tabelog.com/hokkaido/A0105/A010501/1057213/" },
-    jiyoken:   { name: "滋養軒", when: "12/13 晚", type: "鹽拉麵", map: "滋養軒 函館", hours: "只開午餐，週五～週一 11:00–13:30，週二三四休", checked: true, warn: "只開午餐，12/13 晚餐吃不到", score: 3.66, url: "https://tabelog.com/hokkaido/A0105/A010501/1007287/" },
+    jiyoken:   { name: "滋養軒", when: "12/20 午", type: "鹽拉麵", map: "滋養軒 函館", hours: "只開午餐，週五～週一 11:00–13:30，週二三四休", checked: true, warn: "11:00 開門前先排隊，賣完提早收", score: 3.66, url: "https://tabelog.com/hokkaido/A0105/A010501/1007287/" },
     lucky:     { name: "幸運小丑漢堡 灣區本店", when: "12/14 午", type: "漢堡", map: "ラッキーピエロ ベイエリア本店", hours: "每日 10:00–21:00", checked: true, score: 3.49, url: "https://tabelog.com/hokkaido/A0105/A010501/1000019/" },
     ajisai:    { name: "味彩 紅店", when: "12/14 晚", type: "鹽拉麵", map: "函館麺厨房あじさい 紅店", hours: "11:00–22:00，週四休", checked: true, score: 3.51, url: "https://tabelog.com/hokkaido/A0105/A010501/1001636/" },
     yoyotei:   { name: "羊羊亭", when: "12/14 晚", type: "成吉思汗烤羊肉", map: "羊羊亭 函館ベイ美食倶楽部", hours: "每日 11:30–14:30、17:00–21:30", checked: true, score: 3.49, url: "https://tabelog.com/hokkaido/A0105/A010501/1002807/" },
@@ -1166,7 +1169,49 @@ var LEDGER = {
 
   /* ---------- 記帳 ---------- */
   var LG = TRIP.ledger;
-  var lg = { draft: null, err: "", msg: "", pendingDel: "", pendingClear: false, copyMsg: "", copyText: "", rateErr: "", settingsOpen: false };
+  var lg = { draft: null, err: "", msg: "", pendingDel: "", pendingClear: false, copyMsg: "", copyText: "", rateErr: "", settingsOpen: false, sheetMsg: "", sheetText: "", hint: "" };
+  var SHEET_URL = "https://docs.google.com/spreadsheets/d/1k01f38iwVX5D2kG7Cxj7fC0kYMbOQ76xVlAMNjsGXbI/edit";
+  function exportedIds() { var x = store.get("exported", []); return Array.isArray(x) ? x : []; }
+  function isExported(id) { return exportedIds().indexOf(id) >= 0; }
+  function unexport(id) { store.set("exported", exportedIds().filter(function (x) { return x !== id; })); }
+  /* oldest first: trip date, then creation time, then original list order */
+  function sortedForSheet(list) {
+    return list.map(function (e, i) { return { e: e, i: i }; }).sort(function (a, b) {
+      if (a.e.date !== b.e.date) return a.e.date < b.e.date ? -1 : 1;
+      return ((a.e.ts || 0) - (b.e.ts || 0)) || (a.i - b.i);
+    }).map(function (x) { return x.e; });
+  }
+  function sheetCell(s) { return String(s == null ? "" : s).replace(/[\t\r\n]+/g, " ").trim(); }
+  function sheetRow(e, M) {
+    var p = String(e.date || "").split("-");
+    var cols = [
+      p.length === 3 ? (+p[1]) + "/" + (+p[2]) : sheetCell(e.date),
+      sheetCell(e.cat),
+      String(Number(e.amt) || 0),
+      e.cur === "TWD" ? "台幣" : "日圓",
+      sheetCell(M[e.payer] || ""),
+      sheetCell(e.note)
+    ];
+    for (var i = 0; i < M.length; i++) cols.push((e.split || []).indexOf(i) >= 0 ? "1" : "");
+    return cols.join("\t");
+  }
+  function sheetBlock(list) {
+    var ex = exportedIds();
+    var fresh = list.filter(function (e) { return ex.indexOf(e.id) < 0; });
+    var before = list.some(function (e) { return ex.indexOf(e.id) >= 0; });
+    var h = "<div class=\"sheet\">";
+    if (!before) {
+      h += "<div class=\"acts\"><button type=\"button\" class=\"btn btn-amber btn-wide\" data-lg=\"sheet\" data-v=\"all\">複製到試算表" + (list.length ? "（" + list.length + " 筆）" : "") + "</button></div>";
+    } else {
+      h += "<div class=\"acts\"><button type=\"button\" class=\"btn btn-amber\" data-lg=\"sheet\" data-v=\"new\"" + (fresh.length ? "" : " disabled") + ">只複製新增的（" + fresh.length + " 筆）</button>" +
+        "<button type=\"button\" class=\"btn\" data-lg=\"sheet\" data-v=\"all\">全部重新複製</button></div>";
+      if (!fresh.length) h += "<p class=\"small\">全部 " + list.length + " 筆都已複製過。</p>";
+    }
+    if (lg.sheetMsg) h += "<p class=\"ok-msg\" role=\"status\">" + esc(lg.sheetMsg) + "</p>";
+    if (lg.sheetText) h += "<label class=\"sr\" for=\"lg-sheetbox\">試算表列</label><textarea class=\"copybox\" id=\"lg-sheetbox\" readonly>" + esc(lg.sheetText) + "</textarea>";
+    h += "<p class=\"wx-src\"><a href=\"" + esc(SHEET_URL) + "\" target=\"_blank\" rel=\"noopener\">開啟試算表</a></p>";
+    return h + "</div>";
+  }
   function members() {
     var m = store.get("members", null), out = [];
     for (var i = 0; i < LG.members.length; i++) {
@@ -1215,7 +1260,7 @@ var LEDGER = {
     var M = members(), N = M.length, R = rate(), list = expenses();
     var s = LEDGER.settle(list, R, N);
     var d = draft();
-    var h = "<p class=\"lg-note\">記錄只存在這支手機，請由一個人記帳；用「複製結算」貼到群組分享。</p>";
+    var h = "<p class=\"lg-note\">記錄只存在這支手機，請由一個人記帳；用「複製到試算表」貼進共用試算表，四個人都看得到結算。</p>";
 
     h += secH("yen", "總覽");
     if (!list.length) {
@@ -1263,6 +1308,10 @@ var LEDGER = {
       (d.editId ? "<button type=\"button\" class=\"btn\" data-lg=\"cancel-edit\" data-v=\"x\">取消</button>" : "") + "</div>";
     h += "</form>";
 
+    if (!list.length) {
+      h += secH("list", "試算表");
+      h += sheetBlock(list);
+    }
     if (list.length) {
       h += secH("check", "結算");
       h += "<table class=\"stl\"><thead><tr><th scope=\"col\">成員</th><th scope=\"col\">已付</th><th scope=\"col\">應分</th><th scope=\"col\">淨額</th></tr></thead><tbody>";
@@ -1283,8 +1332,10 @@ var LEDGER = {
       h += "<div class=\"acts\"><button type=\"button\" class=\"btn btn-nav btn-wide\" data-lg=\"copy\" data-v=\"x\">複製結算</button></div>";
       if (lg.copyMsg) h += "<p class=\"ok-msg\" role=\"status\">" + esc(lg.copyMsg) + "</p>";
       if (lg.copyText) h += "<label class=\"sr\" for=\"lg-copybox\">結算文字</label><textarea class=\"copybox\" id=\"lg-copybox\" readonly>" + esc(lg.copyText) + "</textarea>";
+      h += sheetBlock(list);
 
       h += secH("list", "明細");
+      if (lg.hint) h += "<p class=\"note w\" role=\"status\">" + ic("warn") + esc(lg.hint) + "</p>";
       TRIP.days.slice().reverse().forEach(function (day) {
         var rows = list.filter(function (e) { return e.date === day.date; });
         if (!rows.length) return;
@@ -1295,7 +1346,7 @@ var LEDGER = {
         rows.forEach(function (e) {
           var who = (e.split || []).length >= N ? N + " 人平分" : "分給 " + (e.split || []).map(function (i) { return M[i] || "?"; }).join("、");
           h += "<div class=\"exp\"><div class=\"tl-node\">" + ic(catIcon(e.cat)) + "</div><div>";
-          h += "<div class=\"exp-top\"><span>" + esc(e.cat) + "</span><span class=\"exp-amt\">" + esc(origAmt(e)) + "</span></div>";
+          h += "<div class=\"exp-top\"><span>" + esc(e.cat) + (isExported(e.id) ? " <span class=\"tag\">已複製到試算表</span>" : "") + "</span><span class=\"exp-amt\">" + esc(origAmt(e)) + "</span></div>";
           h += "<div class=\"exp-meta\">" + esc(equivAmt(e)) + " · " + esc(M[e.payer] || "?") + " 付 · " + esc(who) + "</div>";
           if (e.note) h += "<div class=\"exp-note\">" + esc(e.note) + "</div>";
           if (lg.pendingDel === e.id) {
@@ -1309,7 +1360,7 @@ var LEDGER = {
     }
 
     h += "<details class=\"settings\" id=\"lg-settings\"" + (lg.settingsOpen ? " open" : "") + "><summary>" + ic("info") + "成員與匯率設定</summary>";
-    h += "<div class=\"field\"><span class=\"lbl\">成員名字（改完離開欄位就會存）</span><div class=\"names\">";
+    h += "<div class=\"field\"><span class=\"lbl\">成員名字（改完離開欄位就會存）</span><p class=\"small\" style=\"margin:0 0 6px\">名字要和試算表「記帳」分頁 G1～J1 一樣。</p><div class=\"names\">";
     M.forEach(function (name, i) {
       h += "<label class=\"sr\" for=\"lg-m" + i + "\">成員 " + (i + 1) + "</label><input class=\"inp\" id=\"lg-m" + i + "\" data-member=\"" + i + "\" type=\"text\" maxlength=\"12\" value=\"" + esc(name) + "\">";
     });
@@ -1337,6 +1388,7 @@ var LEDGER = {
   function lgAction(act, v, btn) {
     var d = draft(), list, i;
     lg.msg = "";
+    if (act !== "sheet") { lg.hint = ""; }
     if (act === "cur") d.cur = v;
     else if (act === "cat") d.cat = v;
     else if (act === "payer") d.payer = parseInt(v, 10);
@@ -1361,6 +1413,12 @@ var LEDGER = {
     } else if (act === "del") lg.pendingDel = v;
     else if (act === "del-no") lg.pendingDel = "";
     else if (act === "del-yes") {
+      var gone = expenses().filter(function (x) { return x.id === v; })[0];
+      if (gone && isExported(v)) {
+        unexport(v);
+        lg.hint = "刪掉的這筆（" + sheetRow(gone, members()).split("\t").slice(0, 3).join(" ") + "）已經貼過試算表，請到試算表手動刪掉那一列。";
+      }
+      lg.sheetMsg = ""; lg.sheetText = "";
       list = expenses().filter(function (x) { return x.id !== v; });
       store.set("expenses", list);
       lg.pendingDel = "";
@@ -1369,9 +1427,48 @@ var LEDGER = {
     } else if (act === "clear") lg.pendingClear = true;
     else if (act === "clear-no") lg.pendingClear = false;
     else if (act === "clear-yes") {
+      var hadExport = exportedIds().length > 0;
       store.set("expenses", []);
-      lg.pendingClear = false; lg.pendingDel = ""; lg.copyText = ""; lg.copyMsg = "";
+      store.set("exported", []);
+      lg.pendingClear = false; lg.pendingDel = ""; lg.copyText = ""; lg.copyMsg = ""; lg.sheetMsg = ""; lg.sheetText = "";
+      lg.msg = hadExport ? "已清空。試算表裡已貼上的列不會跟著刪除，需要的話請手動處理。" : "已清空。";
       lg.draft = newDraft(d);
+    } else if (act === "sheet") {
+      var M2 = members(), all = expenses();
+      lg.sheetMsg = ""; lg.sheetText = "";
+      if (!all.length) {
+        lg.sheetMsg = "還沒有記錄，沒有東西可以複製。";
+        rerender(); lgFocus("[data-lg=\"sheet\"]");
+        return;
+      }
+      var exNow = exportedIds();
+      var rows = sortedForSheet(v === "new" ? all.filter(function (x) { return exNow.indexOf(x.id) < 0; }) : all);
+      if (!rows.length) {
+        lg.sheetMsg = "沒有新增的記錄。";
+        rerender(); lgFocus("[data-lg=\"sheet\"][data-v=\"all\"]");
+        return;
+      }
+      var tsv = rows.map(function (x) { return sheetRow(x, M2); }).join("\n");
+      var mark = function () {
+        var ids = v === "new" ? exNow.slice() : [];
+        rows.forEach(function (x) { if (ids.indexOf(x.id) < 0) ids.push(x.id); });
+        store.set("exported", ids);
+      };
+      var okMsg = "已複製 " + rows.length + " 筆。到試算表「記帳」分頁，點 A 欄第一個空白列貼上。";
+      var sfail = function () {
+        mark();
+        lg.sheetMsg = "沒辦法自動複製，請長按下面的文字全選複製，再到試算表「記帳」分頁 A 欄第一個空白列貼上（這 " + rows.length + " 筆已標記為已複製）。";
+        lg.sheetText = tsv;
+        rerender(); lgFocus("#lg-sheetbox");
+      };
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(tsv).then(function () {
+            mark(); lg.sheetMsg = okMsg; lg.sheetText = ""; rerender(); lgFocus("[data-lg=\"sheet\"]");
+          }, sfail);
+        } else sfail();
+      } catch (err2) { sfail(); }
+      return;
     } else if (act === "copy") {
       var text = summaryText();
       var fail = function () { lg.copyMsg = "沒辦法自動複製，請長按下面的文字全選後複製。"; lg.copyText = text; rerender(); lgFocus("#lg-copybox"); };
@@ -1414,8 +1511,13 @@ var LEDGER = {
     else list.push(rec);
     store.set("expenses", list);
     lg.msg = (prev ? "已儲存修改：" : "已新增：") + rec.cat + " " + origAmt(rec);
+    lg.hint = "";
+    if (prev && isExported(prev.id)) {
+      unexport(prev.id);
+      lg.msg += "。這筆之前已貼過試算表，請到試算表手動改掉舊的那一列（" + sheetRow(prev, members()).split("\t").slice(0, 3).join(" ") + "）；或刪掉舊列後用「只複製新增的」重貼。";
+    }
     lg.draft = newDraft(d);
-    lg.copyText = ""; lg.copyMsg = "";
+    lg.copyText = ""; lg.copyMsg = ""; lg.sheetMsg = ""; lg.sheetText = "";
     rerender();
   }
 
